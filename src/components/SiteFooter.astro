@@ -1,10 +1,12 @@
 ---
 import {Icon} from '@astrojs/starlight/components';
 import CastellanLockup from './CastellanLockup.astro';
+import MaintainedByLogfox from './MaintainedByLogfox.astro';
 import './site-footer.css';
 ---
 
-<div class="site-footer not-content">
+<div class="site-footer-wrap not-content">
+<div class="site-footer">
 	<CastellanLockup href="/">
 		<span class="sr-only">Castellan</span>
 	</CastellanLockup>
@@ -30,4 +32,6 @@ import './site-footer.css';
 			MIT
 		</a>
 	</nav>
+</div>
+<MaintainedByLogfox />
 </div>
