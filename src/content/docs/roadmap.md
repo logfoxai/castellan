@@ -231,8 +231,8 @@ Lower priority than observability + MCP:
 
 ## References
 
-- [README — HTTP surface](../README.md#http-surface)
-- [README — Dashboard](../README.md#dashboard)
+- [README — HTTP surface](../../../README.md#http-surface)
+- [README — Dashboard](../../../README.md#dashboard)
 - [castellan-cli](https://github.com/logfoxai/castellan-cli)
 - Logfox deploy path: `infra/docs/cicd.md` (`forceCheck` after ECR push)
 
