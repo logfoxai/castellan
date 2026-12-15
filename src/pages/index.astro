@@ -1,54 +1,144 @@
 ---
-import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import '../components/splash.css';
-import SplashHomeHero from '../components/SplashHomeHero.astro';
-import SplashFlow from '../components/SplashFlow.astro';
-import SplashDemo from '../components/SplashDemo.astro';
-import SplashCli from '../components/SplashCli.astro';
-import SplashWatchtower from '../components/SplashWatchtower.astro';
-import SplashSecurity from '../components/SplashSecurity.astro';
-import SplashSupport from '../components/SplashSupport.astro';
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
+import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+import DashboardScreenshot from '../components/DashboardScreenshot.astro';
 
-const actions = [
-	{
-		text: 'Get started',
-		link: '/getting-started/',
-		icon: {type: 'icon', name: 'open-book'},
-	},
-	{
-		text: 'View on GitHub',
-		link: 'https://github.com/logfoxai/castellan',
-		variant: 'secondary' as const,
-		icon: {type: 'icon', name: 'github'},
-		attrs: {
-			target: '_blank',
-			rel: 'noopener noreferrer',
-		},
-	},
+const composeYaml = `name: mystack
+
+services:
+  castellan:
+    image: ghcr.io/logfoxai/castellan:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /root/.docker:/root/.docker:ro
+      - ./docker-compose.yml:/app/docker-compose.yml:ro
+      - ./castellan-state:/app/state
+    environment:
+      CASTELLAN_COMPOSE_FILE: /app/docker-compose.yml
+      CASTELLAN_COMPOSE_PROJECT: mystack
+
+  api:
+    image: ghcr.io/myorg/api:staging
+    labels:
+      ai.logfox.castellan.autoupdate: "true"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+`;
+
+const ciSh = `export CASTELLAN_URL=http://castellan.internal:8443
+export CASTELLAN_AUTH_TOKEN=…
+
+castellan watch api-service
+# exits 0 when the digest is healthy, 1 on rollback or timeout
+`;
+
+const codeTabs = [
+	{id: 'compose', label: 'docker-compose.yml', lang: 'yaml', code: composeYaml},
+	{id: 'ci', label: 'ci.sh', lang: 'bash', code: ciSh},
 ];
 ---
 
-<StarlightPage
-	frontmatter={{
-		title: 'Castellan — safe docker-compose deploys with health checks and rollback',
-		description:
-			'Deploy control for docker-compose production hosts — cheaper and easier to observe than Kubernetes or ECS for smaller teams. Registry polling, rolling restarts, health checks, rollback, and an optional dashboard.',
-		template: 'splash',
-		hero: {title: 'Castellan'},
-		head: [{tag: 'title', content: 'Castellan — safe docker-compose deploys with health checks and rollback'}],
-	}}
+<SplashPage
+	title="Castellan — safe docker-compose deploys with health checks and rollback"
+	description="Deploy control for docker-compose production hosts. Registry polling, rolling restarts, health checks, rollback, and an optional dashboard."
 >
-	<div class="splash-page not-content">
-		<SplashHomeHero
-			title="Castellan"
-			headline="Guard every deploy with health checks and rollback."
-			actions={actions}
-		/>
-		<SplashFlow />
-		<SplashDemo />
-		<SplashCli />
-		<SplashWatchtower />
-		<SplashSecurity />
-		<SplashSupport />
+	<SplashHero meta={['Beta', 'MIT', 'Compose-native']}>
+		Guard every deploy with health checks and rollback.
+		<Fragment slot="lead">
+			When a cluster is overkill, compose on a host is cheaper and easier to observe. Castellan is the
+			deploy sidecar for that setup — registry polling, rolling restarts, health checks, and rollback.
+		</Fragment>
+		<Fragment slot="actions">
+			<LinkButton
+				href="/getting-started/"
+				variant="primary"
+				icon="right-arrow"
+				class="sl-link-button--forward"
+			>
+				Get started
+			</LinkButton>
+			<LinkButton href="https://github.com/logfoxai/castellan" variant="secondary" icon="github">
+				GitHub
+			</LinkButton>
+		</Fragment>
+	</SplashHero>
+
+	<div class="splash-home">
+		<section class="splash__code">
+			<h2>Label a service, then gate CI</h2>
+			<p>
+				Opt in with a compose label. Castellan polls the registry, rolling-restarts, waits for
+				healthchecks, and rolls back to the last good digest. <code>castellan watch</code> blocks
+				the pipeline until that rollout settles.
+			</p>
+			<CodeTabs files={codeTabs} defaultId="compose" label="Compose and CI examples" />
+		</section>
+
+		<section class="splash__prose">
+			<h2>How it works</h2>
+			<ul>
+				<li>
+					<strong>Label</strong> — opt in with <code>ai.logfox.castellan.autoupdate: "true"</code> on
+					each managed service.
+				</li>
+				<li><strong>Poll</strong> — ECR, GHCR, Docker Hub, and any OCI v2 registry.</li>
+				<li>
+					<strong>Deploy</strong> — pull, retag, and rolling-restart one replica at a time.
+				</li>
+				<li>
+					<strong>Verify</strong> — wait for compose healthchecks, roll back on failure, and reject
+					the bad digest.
+				</li>
+			</ul>
+			<p>
+				See <a href="/getting-started/">Getting started</a> for the full compose file and{' '}
+				<a href="/label-discovery/">Label discovery</a> for groups and replicas.
+			</p>
+		</section>
+
+		<section class="splash__prose">
+			<h2>Built-in dashboard</h2>
+			<p>
+				Live service status, deployment history, Docker container metrics, and one-click logs,
+				served from the same container. Disable it for API-only, or run fully headless. See{' '}
+				<a href="/dashboard/">Dashboard</a>.
+			</p>
+			<DashboardScreenshot link="/dashboard/" linkAttrs={{title: 'Castellan dashboard documentation'}} />
+		</section>
+
+		<section class="splash__prose">
+			<h2>Gate CI on rollouts</h2>
+			<p>
+				After CI pushes a new image, <code>castellan watch</code> forces a registry check and blocks
+				until the rollout settles, or fails the job on rollback. Day-to-day ops stay in the
+				dashboard. See <a href="/cli/">Castellan CLI</a>.
+			</p>
+		</section>
+
+		<section class="splash__prose">
+			<h2>Migrating from Watchtower</h2>
+			<p>
+				Watchtower is archived and no longer in development. Swap the sidecar, change{' '}
+				<code>com.centurylinklabs.watchtower.enable</code> to{' '}
+				<code>ai.logfox.castellan.autoupdate</code>, and you get health waits, automatic rollback,
+				per-digest reject, and deployment history. See{' '}
+				<a href="/watchtower/">Migrating from Watchtower</a>.
+			</p>
+		</section>
+
+		<section class="splash__prose">
+			<h2>Keep it on your private network</h2>
+			<p>
+				Castellan controls the Docker socket and can restart any labeled container. Never expose
+				port 3003 on the public internet. Bind it to Tailscale, a private VPN, or split DNS, and
+				use the shared API secret. See <a href="/security/">Security</a>.
+			</p>
+		</section>
 	</div>
-</StarlightPage>
+</SplashPage>
