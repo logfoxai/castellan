@@ -20,8 +20,8 @@ services:
       CASTELLAN_COMPOSE_FILE: /app/docker-compose.yml
       CASTELLAN_COMPOSE_PROJECT: mystack
 
-  api:
-    image: ghcr.io/myorg/api:staging
+  api-service:
+    image: ghcr.io/myorg/api-service:staging
     labels:
       ai.logfox.castellan.autoupdate: "true"
     healthcheck:
