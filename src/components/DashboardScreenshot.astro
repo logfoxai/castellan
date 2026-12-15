@@ -63,3 +63,33 @@ const alt =
 		)
 	}
 </figure>
+
+<style is:global>
+	.demo-screenshot {
+		margin: 1.25rem 0;
+	}
+
+	.demo-screenshot__link {
+		display: block;
+	}
+
+	.demo-screenshot__img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 0.5rem;
+		border: 1px solid var(--docs-border, var(--sl-color-hairline));
+	}
+
+	.demo-screenshot__img--for-dark {
+		display: none;
+	}
+
+	html[data-theme='dark'] .demo-screenshot__img--for-light {
+		display: none;
+	}
+
+	html[data-theme='dark'] .demo-screenshot__img--for-dark {
+		display: block;
+	}
+</style>

@@ -35,10 +35,6 @@
     "src/content.config.ts",
     "src/content/**",
     "src/components/**",
-    "src/overrides/**",
-    "src/pages/**",
-    "src/integrations/**",
-    "src/ui/**",
-    "src/cs-pagefind/**"
+    "src/pages/**"
   ]
 }
