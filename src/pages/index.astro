@@ -5,20 +5,14 @@ import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
 import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
 import DashboardScreenshot from '../components/DashboardScreenshot.astro';
 
-const composeYaml = `name: mystack
-
-services:
+const composeYaml = `services:
   castellan:
     image: ghcr.io/logfoxai/castellan:latest
     restart: unless-stopped
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
-      - /root/.docker:/root/.docker:ro
       - ./docker-compose.yml:/app/docker-compose.yml:ro
       - ./castellan-state:/app/state
-    environment:
-      CASTELLAN_COMPOSE_FILE: /app/docker-compose.yml
-      CASTELLAN_COMPOSE_PROJECT: mystack
 
   api-service:
     image: ghcr.io/myorg/api-service:staging
@@ -27,32 +21,41 @@ services:
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
       interval: 10s
-      timeout: 3s
       retries: 3
 `;
 
-const ciSh = `export CASTELLAN_URL=http://castellan.internal:8443
-export CASTELLAN_AUTH_TOKEN=…
+const labelsYaml = `# Before (Watchtower)
+labels:
+  com.centurylinklabs.watchtower.enable: "true"
 
+# After (Castellan)
+labels:
+  ai.logfox.castellan.autoupdate: "true"
+`;
+
+const ciSh = `docker push ghcr.io/myorg/api-service:staging
+
+# Exits 0 once the new digest is healthy, 1 on rollback or timeout
 castellan watch api-service
-# exits 0 when the digest is healthy, 1 on rollback or timeout
 `;
 
 const codeTabs = [
 	{id: 'compose', label: 'docker-compose.yml', lang: 'yaml', code: composeYaml},
+	{id: 'labels', label: 'labels.yml', lang: 'yaml', code: labelsYaml},
 	{id: 'ci', label: 'ci.sh', lang: 'bash', code: ciSh},
 ];
 ---
 
 <SplashPage
-	title="Castellan — safe docker-compose deploys with health checks and rollback"
-	description="Deploy control for docker-compose production hosts. Registry polling, rolling restarts, health checks, rollback, and an optional dashboard."
+	title="Castellan | The Watchtower replacement for docker-compose"
+	description="Push an image and Castellan deploys it to your docker-compose stack, with health checks, automatic rollback, and a dashboard."
 >
-	<SplashHero meta={['Beta', 'MIT', 'Compose-native']}>
-		Guard every deploy with health checks and rollback.
+	<SplashHero meta={['docker-compose', 'Watchtower replacement', 'MIT']}>
+		Push an image. Your compose stack updates itself.
 		<Fragment slot="lead">
-			When a cluster is overkill, compose on a host is cheaper and easier to observe. Castellan is the
-			deploy sidecar for that setup — registry polling, rolling restarts, health checks, and rollback.
+			Castellan is the Watchtower replacement for docker-compose. It watches your registry and rolls
+			out each new image, then adds what Watchtower never had: health checks, automatic rollback,
+			and a dashboard.
 		</Fragment>
 		<Fragment slot="actions">
 			<LinkButton
@@ -63,6 +66,7 @@ const codeTabs = [
 			>
 				Get started
 			</LinkButton>
+			<LinkButton href="/watchtower/" variant="secondary">Migrate from Watchtower</LinkButton>
 			<LinkButton href="https://github.com/logfoxai/castellan" variant="secondary" icon="github">
 				GitHub
 			</LinkButton>
@@ -70,65 +74,49 @@ const codeTabs = [
 	</SplashHero>
 
 	<div class="splash-home">
-		<section class="splash__code">
-			<h2>Label a service, then gate CI</h2>
-			<p>
-				Opt in with a compose label. Castellan polls the registry, rolling-restarts, waits for
-				healthchecks, and rolls back to the last good digest. <code>castellan watch</code> blocks
-				the pipeline until that rollout settles.
-			</p>
-			<CodeTabs files={codeTabs} defaultId="compose" label="Compose and CI examples" />
-		</section>
+		<DashboardScreenshot link="/dashboard/" linkAttrs={{title: 'Castellan dashboard documentation'}} />
 
 		<section class="splash__prose">
-			<h2>How it works</h2>
+			<h2>Watchtower, with a safety net</h2>
+			<p>
+				Watchtower pulls the new image and restarts the container. Its own README says not to run
+				it in production. Castellan keeps the same push-to-deploy loop and makes it safe to trust:
+			</p>
 			<ul>
 				<li>
-					<strong>Label</strong> — opt in with <code>ai.logfox.castellan.autoupdate: "true"</code> on
-					each managed service.
-				</li>
-				<li><strong>Poll</strong> — ECR, GHCR, Docker Hub, and any OCI v2 registry.</li>
-				<li>
-					<strong>Deploy</strong> — pull, retag, and rolling-restart one replica at a time.
+					<strong>Health checks.</strong> Each rollout waits for your compose healthchecks before it
+					moves on.
 				</li>
 				<li>
-					<strong>Verify</strong> — wait for compose healthchecks, roll back on failure, and reject
-					the bad digest.
+					<strong>Automatic rollback.</strong> A failed deploy returns to the last good digest and
+					rejects the bad one, so it is not retried.
+				</li>
+				<li>
+					<strong>Rolling restarts.</strong> Replicas restart one at a time, so a service stays up
+					during a deploy.
+				</li>
+				<li>
+					<strong>CI gate.</strong> <code>castellan watch</code> blocks your pipeline until the
+					rollout settles, and fails the job on rollback.
+				</li>
+				<li>
+					<strong>Dashboard.</strong> Service status, deployment history, container metrics, and
+					logs, served from the same container.
 				</li>
 			</ul>
-			<p>
-				See <a href="/getting-started/">Getting started</a> for the full compose file and{' '}
-				<a href="/label-discovery/">Label discovery</a> for groups and replicas.
-			</p>
 		</section>
 
-		<section class="splash__prose">
-			<h2>Built-in dashboard</h2>
+		<section class="splash__code">
+			<h2>Swap the sidecar</h2>
 			<p>
-				Live service status, deployment history, Docker container metrics, and one-click logs,
-				served from the same container. Disable it for API-only, or run fully headless. See{' '}
-				<a href="/dashboard/">Dashboard</a>.
+				Replace the <code>watchtower</code> service with <code>castellan</code> and change one label
+				on each service you want managed. Registry auth comes from the host's
+				<code>docker login</code>, the same as before.
 			</p>
-			<DashboardScreenshot link="/dashboard/" linkAttrs={{title: 'Castellan dashboard documentation'}} />
-		</section>
-
-		<section class="splash__prose">
-			<h2>Gate CI on rollouts</h2>
+			<CodeTabs files={codeTabs} defaultId="compose" label="Compose, labels, and CI examples" />
 			<p>
-				After CI pushes a new image, <code>castellan watch</code> forces a registry check and blocks
-				until the rollout settles, or fails the job on rollback. Day-to-day ops stay in the
-				dashboard. See <a href="/cli/">Castellan CLI</a>.
-			</p>
-		</section>
-
-		<section class="splash__prose">
-			<h2>Migrating from Watchtower</h2>
-			<p>
-				Watchtower is archived and no longer in development. Swap the sidecar, change{' '}
-				<code>com.centurylinklabs.watchtower.enable</code> to{' '}
-				<code>ai.logfox.castellan.autoupdate</code>, and you get health waits, automatic rollback,
-				per-digest reject, and deployment history. See{' '}
-				<a href="/watchtower/">Migrating from Watchtower</a>.
+				See <a href="/getting-started/">Getting started</a> for the full setup and
+				<a href="/watchtower/">Migrating from Watchtower</a> for the differences.
 			</p>
 		</section>
 

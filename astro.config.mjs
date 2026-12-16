@@ -7,8 +7,8 @@ export default defineConfig(
 		site: 'https://castellan.logfox.ai',
 		repo: 'logfoxai/castellan',
 		description:
-			'Lightweight deployment control for docker-compose. Registry polling, rolling deploys, health verification, rollback, and an optional dashboard.',
-		ogImageAlt: 'Castellan — safe docker-compose deploys with health checks and rollback',
+			'The Watchtower replacement for docker-compose. Push an image and Castellan rolls it out, with health checks, automatic rollback, and a dashboard.',
+		ogImageAlt: 'Castellan | The Watchtower replacement for docker-compose',
 		search: {
 			lead: 'Search guides, configuration, the CLI, and more.',
 			suggestions: ['compose', 'rollback', 'dashboard', 'watchtower', 'cli'],
