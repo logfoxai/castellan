@@ -25,7 +25,7 @@ const required = [
 	'splash__prose',
 	'splash-code-tabs',
 	'role="tablist"',
-	'Push an image. Your compose stack updates itself.',
+	'Push-to-deploy for docker-compose',
 	'Watchtower, with a safety net',
 	'Swap the sidecar',
 	'Migrate from Watchtower',
@@ -94,7 +94,7 @@ const forbiddenOn404 = [
 	'splash-hero__eyebrow',
 	'Watchtower, with a safety net',
 	'Swap the sidecar',
-	'Push an image.',
+	'Push-to-deploy for docker-compose',
 ];
 for (const needle of forbiddenOn404) {
 	if (notFound.includes(needle)) {
