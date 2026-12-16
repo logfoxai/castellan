@@ -51,6 +51,8 @@ Open the dashboard at `http://castellan:3003/` (or map a host port). See [Dashbo
 3. When the digest changes, it pulls, retags, and rolling-restarts compose services.
 4. It waits for healthchecks; on failure it rolls back and rejects the bad digest.
 
+A service with no `healthcheck:` counts as healthy once its container is running. Add a healthcheck when you want deploys verified beyond "container is up".
+
 Full example: [examples/docker-compose.yml](https://github.com/logfoxai/castellan/blob/main/examples/docker-compose.yml) in the repo.
 
 ## Next steps

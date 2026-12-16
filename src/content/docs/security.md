@@ -34,6 +34,10 @@ environment:
   CASTELLAN_AUTH_TOKEN: long-random-secret-from-secrets-manager
 ```
 
+### Shared secret, not user identity
+
+The API secret is one shared key on top of private-network access. Castellan has no OAuth, SSO, or per-user audit trail. If you need per-user identity, put your IdP in front of Castellan at a reverse proxy.
+
 ## Keep it internal (recommended)
 
 1. **Do not publish port 3003** to your public NIC.
