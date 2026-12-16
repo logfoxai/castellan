@@ -93,39 +93,6 @@ html[data-theme="dark"] .header-logo.logo-dark {
   display: block;
 }
 
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.theme-select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background-color: var(--control-bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b909c' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  border: 1px solid transparent;
-  color: var(--text);
-  border-radius: var(--radius-sm);
-  padding: 8px 32px 8px 12px;
-  font-size: 0.85rem;
-  transition: border-color 0.15s ease;
-  cursor: pointer;
-  min-width: 104px;
-}
-
-.theme-select:hover {
-  background-color: var(--control-bg-hover);
-}
-
-.theme-select:focus {
-  outline: none;
-  border-color: var(--accent);
-}
-
 /* ---------- Layout ---------- */
 
 main.container {
@@ -993,14 +960,6 @@ html[data-theme="dark"] .footer-wordmark.logo-light {
     padding: 12px 18px;
   }
 
-  .header-controls {
-    flex-shrink: 0;
-  }
-
-  .theme-select {
-    min-width: 0;
-  }
-
   main.container {
     gap: 18px;
     padding-top: 22px;
@@ -1057,11 +1016,5 @@ html[data-theme="dark"] .footer-wordmark.logo-light {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     margin-bottom: 2px;
-  }
-}
-
-@media (max-width: 480px) {
-  .theme-select {
-    min-width: 88px;
   }
 }
