@@ -4,7 +4,7 @@ import os from 'os';
 import path from 'path';
 import {loadConfig} from './config.js';
 import type {DockerClient} from './docker.js';
-import {CASTELLAN_AUTUPDATE_LABEL} from './label-discovery.js';
+import {CASTELLAN_AUTOUPDATE_LABEL} from './label-discovery.js';
 import {withEnv} from './test-env.js';
 
 async function tempDir(): Promise<string> {
@@ -42,7 +42,7 @@ function labeledContainer(
         Labels: {
             'com.docker.compose.service': service,
             'com.docker.compose.project': project,
-            [CASTELLAN_AUTUPDATE_LABEL]: 'true',
+            [CASTELLAN_AUTOUPDATE_LABEL]: 'true',
         },
         State: 'running',
         Status: 'Up',
