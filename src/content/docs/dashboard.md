@@ -10,6 +10,6 @@ Served at `/` when `CASTELLAN_API_ENABLED` and `CASTELLAN_DASHBOARD_ENABLED` are
 - **No login screen** — open the URL on your private network (see [Security](./security.md)).
 - Light and dark mode with system preference detection.
 
-![Castellan dashboard](/screenshot.png)
+![Castellan dashboard](../../../assets/screenshot.png)
 
 Disable the dashboard for API-only or headless modes — see [Operating modes](./operating-modes.md).
