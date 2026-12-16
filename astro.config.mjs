@@ -42,10 +42,7 @@ export default defineConfig(
 			},
 			{
 				label: 'Project',
-				items: [
-					{label: 'Comparisons', slug: 'comparisons'},
-					{label: 'Roadmap', slug: 'roadmap'},
-				],
+				items: [{label: 'Comparisons', slug: 'comparisons'}],
 			},
 		],
 	}),

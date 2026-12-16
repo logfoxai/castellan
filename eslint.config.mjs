@@ -129,7 +129,7 @@ export default tseslint.config(
             ],
             'space-in-parens': 'error',
             'space-infix-ops': 'error',
-            'spaced-comment': 'error',
+            'spaced-comment': ['error', 'always', {markers: ['/']}],
             'template-curly-spacing': 'error',
 
             camelcase: 'off',
