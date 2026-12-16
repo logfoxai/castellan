@@ -1,3 +1,4 @@
+import {Footer} from './components/Footer.js';
 import {Header} from './components/Header.js';
 import {StatusPanel} from './components/StatusPanel.js';
 import {DockerPanel} from './components/DockerPanel.js';
@@ -12,6 +13,7 @@ export function App(): JSX.Element {
                 <HistoryPanel />
                 <DockerPanel />
             </main>
+            <Footer />
         </div>
     );
 }
