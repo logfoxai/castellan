@@ -1,3 +1,5 @@
+import {ThemeToggle} from './ThemeToggle.js';
+
 export function Header(): JSX.Element {
     return (
         <header className="header">
@@ -6,7 +8,7 @@ export function Header(): JSX.Element {
                     <img src="/assets/castellan-lockup-light.svg" alt="" className="header-logo logo-light" />
                     <img src="/assets/castellan-lockup-dark.svg" alt="" className="header-logo logo-dark" />
                 </div>
-                <logfox-theme-select />
+                <ThemeToggle />
             </div>
         </header>
     );

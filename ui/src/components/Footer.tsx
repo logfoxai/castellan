@@ -1,7 +1,7 @@
-import logfoxTailDark from '@logfox/oss-docs/assets/logfox-tail-dark.png';
-import logfoxTailLight from '@logfox/oss-docs/assets/logfox-tail-light.png';
-import logfoxWordmarkDark from '@logfox/oss-docs/assets/logfox-wordmark-dark.png';
-import logfoxWordmarkLight from '@logfox/oss-docs/assets/logfox-wordmark-light.png';
+import logfoxTailDark from '../assets/logfox-tail-dark.png';
+import logfoxTailLight from '../assets/logfox-tail-light.png';
+import logfoxWordmarkDark from '../assets/logfox-wordmark-dark.png';
+import logfoxWordmarkLight from '../assets/logfox-wordmark-light.png';
 
 const REPO_URL = 'https://github.com/logfoxai/castellan';
 
