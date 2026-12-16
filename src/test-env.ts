@@ -2,8 +2,7 @@ let envMutex: Promise<void> = Promise.resolve();
 
 export async function withEnv<T>(vars: Record<string, string | undefined>, fn: () => T | Promise<T>): Promise<T> {
 
-    await envMutex;
-
+    const previousHolder = envMutex;
     let release!: () => void;
 
     envMutex = new Promise<void>((resolve) => {
@@ -11,6 +10,8 @@ export async function withEnv<T>(vars: Record<string, string | undefined>, fn: (
         release = resolve;
 
 });
+
+    await previousHolder;
 
     const previous: Record<string, string | undefined> = {};
 
