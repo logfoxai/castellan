@@ -41,25 +41,22 @@ async function capture() {
     });
     const page = await context.newPage();
 
-    await page.goto(`${baseUrl}/`, {waitUntil: 'networkidle'});
-    await sleep(600);
-
-    // README hero: header + service/history row only — not the full docker panel.
-    await page.evaluate(() => {
-        document.querySelector('.docker-panel')?.remove();
-    });
-    await sleep(200);
-
     const shots = [
         {file: 'screenshot.png', theme: 'dark'},
         {file: 'screenshot-light.png', theme: 'light'},
     ];
 
     for (const shot of shots) {
-        await page.evaluate((theme) => {
-            document.documentElement.setAttribute('data-theme', theme);
-        }, shot.theme);
-        await sleep(300);
+        await page.goto(`${baseUrl}/`, {waitUntil: 'networkidle'});
+        await page.evaluate((theme) => localStorage.setItem('logfox-theme', theme), shot.theme);
+        await page.reload({waitUntil: 'networkidle'});
+        await sleep(600);
+
+        // README hero: header + service/history row only — not the full docker panel.
+        await page.evaluate(() => {
+            document.querySelector('.docker-panel')?.remove();
+        });
+        await sleep(200);
         await page.screenshot({
             path: path.join(assetsDir, shot.file),
             fullPage: false,
