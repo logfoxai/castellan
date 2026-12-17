@@ -8,38 +8,31 @@ export type ManagedService = {
     group?: string;
 };
 
-export type PollConfig = {
-    /** When false or intervalMs is 0, periodic polling is off; use API forceCheck for deploys. */
-    enabled: boolean;
-    intervalMs: number;
-    jitterMs: number;
-};
-
-type RollbackConfig = {
-    healthTimeoutMs: number;
-    maxAttempts: number;
-};
-
-export type ApiConfig = {
-    enabled: boolean;
-    dashboard: boolean;
-    port: number;
-    authToken?: string;
-};
-
-export type ComposeConfig = {
-    file: string;
-    /** Required after loadConfig — compose project for -p and container label filtering. */
-    project: string;
-    envFile?: string;
-};
-
 export type Config = {
     managedServices: ManagedService[];
-    compose: ComposeConfig;
-    poll: PollConfig;
-    rollback: RollbackConfig;
-    api: ApiConfig;
+    compose: {
+        file: string;
+        /** Compose project for -p and container label filtering. */
+        project: string;
+        envFile?: string;
+    };
+    poll: {
+        /** When false, periodic polling is off; use API forceCheck for deploys. */
+        enabled: boolean;
+        intervalMs: number;
+        jitterMs: number;
+    };
+    rollback: {
+        healthTimeoutMs: number;
+        maxAttempts: number;
+    };
+    api: {
+        enabled: boolean;
+        dashboard: boolean;
+        port: number;
+        authToken?: string;
+    };
+    statePath: string;
 };
 
 export type RegistryImage = {

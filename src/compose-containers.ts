@@ -1,5 +1,5 @@
 import type {ContainerInfo} from 'dockerode';
-import type {ComposeConfig, ManagedService} from './types.js';
+import type {Config, ManagedService} from './types.js';
 import {managedServiceMatchesImage, parseImageRef} from './image-ref.js';
 
 function getComposeServiceName(container: ContainerInfo): string | undefined {
@@ -38,7 +38,7 @@ export function listComposeProjects(containers: ContainerInfo[]): string[] {
 export function findNewestRunningComposeContainer(
     containers: ContainerInfo[],
     serviceName: string,
-    compose: ComposeConfig,
+    compose: Config['compose'],
 ): ContainerInfo | null {
 
     const running = containers
@@ -56,7 +56,7 @@ export function findNewestRunningComposeContainer(
 export function listComposeServiceNamesForImage(
     containers: ContainerInfo[],
     service: Pick<ManagedService, 'registry' | 'repository' | 'tag'>,
-    compose: ComposeConfig,
+    compose: Config['compose'],
 ): string[] {
 
     const names = new Set<string>();

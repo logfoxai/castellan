@@ -83,13 +83,6 @@ test('readCookie extracts a named cookie value', (assert) => {
 
 });
 
-test('isAuthorized allows any request when no token is configured', (assert) => {
-
-    assert.equal(isAuthorized(undefined, {}), true);
-    assert.equal(isAuthorized('', {}), true);
-
-});
-
 test('isAuthorized accepts a matching Bearer token', (assert) => {
 
     assert.equal(isAuthorized('secret', {authorization: 'Bearer secret'}), true);

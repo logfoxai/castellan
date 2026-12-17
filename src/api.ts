@@ -3,7 +3,7 @@ import type {DockerClient} from './docker.js';
 import {dispatchDockerMethod, isApiMethod, isDockerMethod, type ApiMethod} from './api-docker.js';
 import type {RollerPort} from './roller-port.js';
 
-export function createRouter(roller: RollerPort, docker: DockerClient, authToken?: string): Router {
+export function createRouter(roller: RollerPort, docker: DockerClient, authToken: string): Router {
 
     const router = Router();
 
@@ -77,15 +77,9 @@ export function readCookie(header: string | undefined, name: string): string | u
 }
 
 export function isAuthorized(
-    authToken: string | undefined,
+    authToken: string,
     headers: {authorization?: string; cookie?: string},
 ): boolean {
-
-    if (!authToken) {
-
-        return true;
-
-    }
 
     const bearer = (headers.authorization ?? '').replace(/^Bearer\s+/i, '');
 
@@ -99,7 +93,7 @@ export function isAuthorized(
 
 }
 
-function requireAuth(authToken: string | undefined) {
+function requireAuth(authToken: string) {
 
     return (req: Request, res: Response, next: NextFunction): void => {
 

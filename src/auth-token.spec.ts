@@ -3,51 +3,22 @@ import {mkdtemp, readFile, rm} from 'fs/promises';
 import {tmpdir} from 'os';
 import path from 'path';
 import {
-    AUTH_TOKEN_ENV,
     AUTH_TOKEN_FILENAME,
     resolveAuthToken,
 } from './auth-token.js';
-import {withEnv} from './test-env.js';
 
-test('resolveAuthToken prefers config over env and file', async (assert) => {
-
-    const dir = await mkdtemp(path.join(tmpdir(), 'castellan-auth-'));
-
-    try {
-
-        await withEnv({[AUTH_TOKEN_ENV]: 'from-env'}, async () => {
-
-            await writeTokenFile(dir, 'from-file');
-
-            const resolved = await resolveAuthToken('from-config', path.join(dir, 'state.json'));
-
-            assert.equal(resolved.token, 'from-config');
-            assert.equal(resolved.source, 'config');
-
-        });
-
-    } finally {
-
-        await rm(dir, {recursive: true, force: true});
-
-    }
-
-});
-
-test('resolveAuthToken uses env when config is missing', async (assert) => {
+test('resolveAuthToken prefers config over file', async (assert) => {
 
     const dir = await mkdtemp(path.join(tmpdir(), 'castellan-auth-'));
 
     try {
 
-        await withEnv({[AUTH_TOKEN_ENV]: 'from-env'}, async () => {
+        await writeTokenFile(dir, 'from-file');
 
-            const resolved = await resolveAuthToken(undefined, path.join(dir, 'state.json'));
+        const resolved = await resolveAuthToken('from-config', path.join(dir, 'state.json'));
 
-            assert.equal(resolved.token, 'from-env');
-            assert.equal(resolved.source, 'env');
-
-        });
+        assert.equal(resolved.token, 'from-config');
+        assert.equal(resolved.source, 'config');
 
     } finally {
 
@@ -63,16 +34,12 @@ test('resolveAuthToken reads persisted token file', async (assert) => {
 
     try {
 
-        await withEnv({[AUTH_TOKEN_ENV]: undefined}, async () => {
+        await writeTokenFile(dir, 'persisted-token');
 
-            await writeTokenFile(dir, 'persisted-token');
+        const resolved = await resolveAuthToken(undefined, path.join(dir, 'state.json'));
 
-            const resolved = await resolveAuthToken(undefined, path.join(dir, 'state.json'));
-
-            assert.equal(resolved.token, 'persisted-token');
-            assert.equal(resolved.source, 'file');
-
-        });
+        assert.equal(resolved.token, 'persisted-token');
+        assert.equal(resolved.source, 'file');
 
     } finally {
 
@@ -88,26 +55,20 @@ test('resolveAuthToken generates and persists a token when unset', async (assert
 
     try {
 
-        await withEnv({[AUTH_TOKEN_ENV]: undefined}, async () => {
+        const statePath = path.join(dir, 'state.json');
+        const resolved = await resolveAuthToken(undefined, statePath);
 
-            const statePath = path.join(dir, 'state.json');
-            const resolved = await resolveAuthToken(undefined, statePath);
+        assert.equal(resolved.source, 'generated');
+        assert.equal(resolved.token.length >= 32, true);
+        assert.equal(
+            (await readFile(resolved.tokenFilePath ?? '', 'utf8')).trim(),
+            resolved.token,
+        );
 
-            assert.equal(resolved.source, 'generated');
-            const token = resolved.token ?? '';
+        const again = await resolveAuthToken(undefined, statePath);
 
-            assert.equal(token.length >= 32, true);
-            assert.equal(
-                (await readFile(resolved.tokenFilePath ?? '', 'utf8')).trim(),
-                resolved.token,
-            );
-
-            const again = await resolveAuthToken(undefined, statePath);
-
-            assert.equal(again.source, 'file');
-            assert.equal(again.token, resolved.token);
-
-        });
+        assert.equal(again.source, 'file');
+        assert.equal(again.token, resolved.token);
 
     } finally {
 

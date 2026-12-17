@@ -3,7 +3,7 @@ import {execFile} from 'child_process';
 import {promisify} from 'util';
 import {formatImageRef, normalizeRegistryHost} from './image-ref.js';
 import {parseManifestInspectStdout} from './manifest.js';
-import type {ComposeConfig, RegistryManifest} from './types.js';
+import type {Config, RegistryManifest} from './types.js';
 import {parseStatsOutput, type ContainerStat} from './stats.js';
 
 const execFileAsync = promisify(execFile);
@@ -229,7 +229,7 @@ export class DockerClient {
 
     async composeUp(
         service: string,
-        compose: ComposeConfig,
+        compose: Config['compose'],
     ): Promise<void> {
 
         await this.runCompose(compose, 'up', '-d', service);
@@ -237,7 +237,7 @@ export class DockerClient {
     }
 
     private async runCompose(
-        compose: ComposeConfig,
+        compose: Config['compose'],
         ...args: string[]
     ): Promise<void> {
 
