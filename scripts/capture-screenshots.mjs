@@ -5,7 +5,7 @@ import {fileURLToPath} from 'url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
-const assetsDir = path.join(root, 'assets');
+const assetsDir = path.join(root, 'site', 'assets');
 const port = Number(process.env.PORT ?? 3333);
 const baseUrl = `http://127.0.0.1:${port}`;
 

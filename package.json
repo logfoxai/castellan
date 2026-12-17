@@ -23,7 +23,7 @@
   },
   "homepage": "https://castellan.logfox.ai",
   "directories": {
-    "doc": "src/content/docs"
+    "doc": "site/src/content/docs"
   },
   "license": "MIT",
   "author": "Marc H. Weiner <mhweiner234@gmail.com>",
@@ -41,10 +41,10 @@
     "lint:check": "eslint .",
     "deadcode:check": "knip",
     "screenshots": "npm run build:ui && node scripts/capture-screenshots.mjs",
-    "astro:sync": "astro sync",
+    "astro:sync": "astro sync --root site",
     "astro:dev": "oss-docs dev",
-    "astro:build": "astro build",
-    "validate": "npm run build && npm run lint && npm run deadcode:check && npm test && npm run astro:build && node scripts/assert-splash-page.mjs"
+    "astro:build": "astro build --root site",
+    "validate": "npm run build && npm run lint && npm run deadcode:check && npm test && npm run astro:build && node site/scripts/assert-splash-page.mjs"
   },
   "dependencies": {
     "dockerode": "4.0.12",

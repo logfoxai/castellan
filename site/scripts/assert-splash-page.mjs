@@ -105,7 +105,7 @@ for (const needle of forbiddenOn404) {
 
 const ogPng = path.join(root, 'docs-site', 'og.png');
 if (!fs.existsSync(ogPng)) {
-	console.error('assert-splash-page: missing docs-site/og.png (copy publicDir assets/og.png)');
+	console.error('assert-splash-page: missing docs-site/og.png (copy publicDir site/assets/og.png)');
 	process.exit(1);
 }
 
