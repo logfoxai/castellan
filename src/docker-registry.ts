@@ -10,6 +10,6 @@ export class DockerRegistry implements Registry {
 
         return this.docker.manifestInspect(image.registry, image.repository, image.tag);
 
-}
+    }
 
 }

@@ -12,7 +12,7 @@ export function formatDigestShort(digest: string | null): string {
 
         return 'unknown';
 
-}
+    }
 
     const value = digest.startsWith('sha256:') ? digest.slice(7) : digest;
 
@@ -26,19 +26,19 @@ export function serviceVersionNote(service: ServiceStatus): string {
 
         return 'checking registry';
 
-}
+    }
 
     if (service.currentDigest === service.desiredDigest) {
 
         return 'up to date';
 
-}
+    }
 
     if (service.state === 'updating') {
 
         return 'deploying new build';
 
-}
+    }
 
     return 'update available';
 

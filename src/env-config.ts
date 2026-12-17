@@ -78,19 +78,19 @@ function envBool(name: string, defaultValue: boolean): boolean {
 
         return defaultValue;
 
-}
+    }
 
     if (raw === 'true' || raw === '1') {
 
         return true;
 
-}
+    }
 
     if (raw === 'false' || raw === '0') {
 
         return false;
 
-}
+    }
 
     throw new Error(`Expected ${name} to be true or false`);
 
@@ -104,7 +104,7 @@ function envNumber(name: string, defaultValue: number): number {
 
         return defaultValue;
 
-}
+    }
 
     const value = Number(raw);
 
@@ -112,7 +112,7 @@ function envNumber(name: string, defaultValue: number): number {
 
         throw new Error(`Expected ${name} to be a number`);
 
-}
+    }
 
     return value;
 
@@ -126,7 +126,7 @@ function envOptionalString(name: string): string | undefined {
 
         return undefined;
 
-}
+    }
 
     return raw;
 

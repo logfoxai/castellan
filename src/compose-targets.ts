@@ -7,7 +7,7 @@ function pickManagedServiceName(composeServices: string[], repository: string): 
 
         return composeServices[0];
 
-}
+    }
 
     return repository;
 
@@ -19,19 +19,19 @@ function mergeGroupLabel(existing?: string, incoming?: string): string | undefin
 
         return undefined;
 
-}
+    }
 
     if (!existing) {
 
         return incoming;
 
-}
+    }
 
     if (!incoming) {
 
         return existing;
 
-}
+    }
 
     return existing === incoming ? existing : undefined;
 
@@ -48,13 +48,13 @@ function mergeComposeServiceNames(existing: ManagedService, service: ManagedServ
 
             merged.add(name);
 
-}
+        }
 
-} else if (composeName) {
+    } else if (composeName) {
 
         merged.add(composeName);
 
-}
+    }
 
     return [...merged].sort();
 
@@ -103,7 +103,7 @@ export function mergeManagedServicesByImage(services: ManagedService[]): Managed
             groups.set(key, toInitialGroupedService(service));
             continue;
 
-}
+        }
 
         groups.set(key, {
             ...existing,
@@ -111,7 +111,7 @@ export function mergeManagedServicesByImage(services: ManagedService[]): Managed
             group: mergeGroupLabel(existing.group, service.group),
         });
 
-}
+    }
 
     return Array.from(groups.values()).map(finalizeGroupedService);
 

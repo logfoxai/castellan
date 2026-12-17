@@ -21,7 +21,7 @@ export class CachingRegistry implements Registry {
         this.delegate = delegate;
         this.ttlMs = ttlMs;
 
-}
+    }
 
     async getManifest(image: RegistryImage): Promise<RegistryManifest> {
 
@@ -33,7 +33,7 @@ export class CachingRegistry implements Registry {
 
             return entry.manifest;
 
-}
+        }
 
         const manifest = await this.delegate.getManifest(image);
 
@@ -41,7 +41,7 @@ export class CachingRegistry implements Registry {
 
         return manifest;
 
-}
+    }
 
     invalidate(image: RegistryImage): void {
 
@@ -49,6 +49,6 @@ export class CachingRegistry implements Registry {
 
         this.cache.delete(key);
 
-}
+    }
 
 }

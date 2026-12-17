@@ -17,14 +17,14 @@ function createRoller(): RollerPort {
         forceCheck: async (): Promise<void> => undefined,
         pause: (): void => {
 
- paused = true;
+            paused = true;
 
-},
+        },
         resume: (): void => {
 
- paused = false;
+            paused = false;
 
-},
+        },
         deploy: async (): Promise<boolean> => true,
         reject: async (): Promise<boolean> => true,
         setPollEnabled: async (): Promise<boolean> => true,

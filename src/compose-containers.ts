@@ -69,7 +69,7 @@ export function listComposeServiceNamesForImage(
 
             continue;
 
-}
+        }
 
         const parsed = parseImageRef(container.Image);
 
@@ -77,11 +77,11 @@ export function listComposeServiceNamesForImage(
 
             continue;
 
-}
+        }
 
         names.add(composeService);
 
-}
+    }
 
     return [...names].sort();
 

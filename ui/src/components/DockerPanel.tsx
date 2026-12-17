@@ -6,6 +6,7 @@ import {parseUsagePercent} from '../parseUsagePercent.js';
 import {UsageRing} from './UsageRing.js';
 
 export function DockerPanel(): JSX.Element {
+
     const {data: containerData} = usePolling(() => rpc('dockerContainers'), 10000);
     const {data: statsData} = usePolling(() => rpc('dockerStatsAll'), 10000);
     const [selected, setSelected] = useState<string | null>(null);
@@ -29,6 +30,7 @@ export function DockerPanel(): JSX.Element {
                         <span className="num">Disk</span>
                     </div>
                     {containers.map((container) => {
+
                         const stat = statsByName.get(container.name);
                         const cpuPercent = parseUsagePercent(stat?.cpu);
                         const memPercent = parseUsagePercent(stat?.memPerc);
@@ -65,15 +67,18 @@ export function DockerPanel(): JSX.Element {
                                 </span>
                             </div>
                         );
+
                     })}
                 </div>
             )}
             {selected && <LogViewer containerId={selected} />}
         </section>
     );
+
 }
 
 function LogViewer({containerId}: { containerId: string }): JSX.Element {
+
     const {data, loading} = usePolling(() => rpc('dockerLogs', {containerId, tail: 100}), 5000);
 
     return (
@@ -83,4 +88,5 @@ function LogViewer({containerId}: { containerId: string }): JSX.Element {
             <pre>{(data?.logs ?? '').trim()}</pre>
         </div>
     );
+
 }

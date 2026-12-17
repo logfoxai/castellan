@@ -5,6 +5,7 @@ import type {ServiceStatus} from '../api.js';
 import {formatDigestShort, formatServiceImageRef, serviceVersionNote} from '../serviceDisplay.js';
 
 export function StatusPanel(): JSX.Element {
+
     const {data, error, loading, refresh} = usePolling(() => rpc('status'), 5000);
 
     if (loading && !data) return <section className="panel status-panel">Loading status...</section>;
@@ -13,8 +14,10 @@ export function StatusPanel(): JSX.Element {
     const paused = data?.paused ?? false;
 
     const act = async (method: 'forceCheck' | 'pause' | 'resume'): Promise<void> => {
+
         await rpc(method);
         refresh();
+
     };
 
     return (
@@ -55,6 +58,7 @@ export function StatusPanel(): JSX.Element {
             </div>
         </section>
     );
+
 }
 
 function ServiceCard({
@@ -64,6 +68,7 @@ function ServiceCard({
     service: ServiceStatus;
     onMutate: () => void;
 }): JSX.Element {
+
     const [detailOpen, setDetailOpen] = useState(false);
 
     return (
@@ -99,6 +104,7 @@ function ServiceCard({
             ) : null}
         </>
     );
+
 }
 
 function ServiceDetailDialog({
@@ -110,6 +116,7 @@ function ServiceDetailDialog({
     onClose: () => void;
     onMutate: () => void;
 }): JSX.Element {
+
     const dialogRef = useRef<HTMLDialogElement>(null);
     const [pollBusy, setPollBusy] = useState(false);
     const inSync = Boolean(
@@ -120,18 +127,26 @@ function ServiceDetailDialog({
     const fullImage = `${service.registry}/${formatServiceImageRef(service)}`;
 
     useEffect(() => {
+
         dialogRef.current?.showModal();
+
     }, []);
 
     const toggleAuto = async (): Promise<void> => {
+
         setPollBusy(true);
 
         try {
+
             await rpc('setPollEnabled', {service: service.name, enabled: !service.pollEnabled});
             onMutate();
+
         } finally {
+
             setPollBusy(false);
+
         }
+
     };
 
     return (
@@ -196,6 +211,7 @@ function ServiceDetailDialog({
             </form>
         </dialog>
     );
+
 }
 
 function ServiceDeployments({
@@ -205,35 +221,50 @@ function ServiceDeployments({
     service: ServiceStatus;
     onMutate: () => void;
 }): JSX.Element {
+
     const {data} = usePolling(() => rpc('deployments', {service: service.name}), 10000);
     const [busyDigest, setBusyDigest] = useState<string | null>(null);
     const [confirmDigest, setConfirmDigest] = useState<string | null>(null);
     const deployments = data?.deployments ?? [];
 
     const deploy = async (digest: string): Promise<void> => {
+
         setBusyDigest(digest);
 
         try {
+
             await rpc('deploy', {service: service.name, digest});
             onMutate();
+
         } finally {
+
             setBusyDigest(null);
+
         }
+
     };
 
     const reject = async (digest: string): Promise<void> => {
+
         setBusyDigest(digest);
 
         try {
+
             await rpc('reject', {service: service.name, digest});
             onMutate();
+
         } finally {
+
             setBusyDigest(null);
+
         }
+
     };
 
     if (deployments.length === 0) {
+
         return <p className="deployments-empty">No deployments recorded yet.</p>;
+
     }
 
     return (
@@ -246,15 +277,18 @@ function ServiceDeployments({
                     busy={busyDigest === confirmDigest}
                     onCancel={() => setConfirmDigest(null)}
                     onConfirm={async () => {
+
                         const digest = confirmDigest;
 
                         setConfirmDigest(null);
                         await deploy(digest);
+
                     }}
                 />
             ) : null}
             <ul>
                 {deployments.map((deployment) => {
+
                     const isCurrent = deployment.digest === service.currentDigest;
                     const flags = [
                         isCurrent ? 'current' : null,
@@ -293,10 +327,12 @@ function ServiceDeployments({
                             </div>
                         </li>
                     );
+
                 })}
             </ul>
         </div>
     );
+
 }
 
 function DeployConfirmDialog({
@@ -312,10 +348,13 @@ function DeployConfirmDialog({
     onCancel: () => void;
     onConfirm: () => void;
 }): JSX.Element {
+
     const dialogRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
+
         dialogRef.current?.showModal();
+
     }, []);
 
     return (
@@ -345,4 +384,5 @@ function DeployConfirmDialog({
             </form>
         </dialog>
     );
+
 }

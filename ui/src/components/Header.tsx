@@ -1,6 +1,7 @@
 import {useTheme} from '../hooks/useTheme.js';
 
 export function Header(): JSX.Element {
+
     const {theme, setTheme} = useTheme();
 
     return (
@@ -26,4 +27,5 @@ export function Header(): JSX.Element {
             </div>
         </header>
     );
+
 }

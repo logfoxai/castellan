@@ -23,7 +23,7 @@ export function resolveManifestList(manifest: string, platform: string = getDefa
 
         throw new Error('Manifest list is empty');
 
-}
+    }
 
     const [osName, architecture] = platform.split('/');
     const match = manifests.find((entry) =>
@@ -34,7 +34,7 @@ export function resolveManifestList(manifest: string, platform: string = getDefa
 
         throw new Error(`No manifest for platform ${platform} in manifest list`);
 
-}
+    }
 
     return match.digest;
 
@@ -64,7 +64,7 @@ export function parseManifestInspectStdout(stdout: string, platform: string = ge
 
         return digestFromVerboseEntries(parsed as VerboseManifestEntry[], platform);
 
-}
+    }
 
     if (typeof parsed === 'object' && parsed !== null) {
 
@@ -74,7 +74,7 @@ export function parseManifestInspectStdout(stdout: string, platform: string = ge
 
             return resolveManifestList(stdout, platform);
 
-}
+        }
 
         const singleDigest = object.Descriptor?.digest ?? object.Digest;
 
@@ -82,9 +82,9 @@ export function parseManifestInspectStdout(stdout: string, platform: string = ge
 
             return singleDigest;
 
-}
+        }
 
-}
+    }
 
     throw new Error('Unexpected docker manifest inspect output');
 
@@ -104,7 +104,7 @@ function digestFromVerboseEntries(entries: VerboseManifestEntry[], platform: str
 
         throw new Error('No digest found in docker manifest inspect output');
 
-}
+    }
 
     return digest;
 

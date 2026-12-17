@@ -24,13 +24,13 @@ test('resolveAuthToken prefers config over env and file', async (assert) => {
             assert.equal(resolved.token, 'from-config');
             assert.equal(resolved.source, 'config');
 
-});
+        });
 
-} finally {
+    } finally {
 
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -47,13 +47,13 @@ test('resolveAuthToken uses env when config is missing', async (assert) => {
             assert.equal(resolved.token, 'from-env');
             assert.equal(resolved.source, 'env');
 
-});
+        });
 
-} finally {
+    } finally {
 
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -72,13 +72,13 @@ test('resolveAuthToken reads persisted token file', async (assert) => {
             assert.equal(resolved.token, 'persisted-token');
             assert.equal(resolved.source, 'file');
 
-});
+        });
 
-} finally {
+    } finally {
 
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -107,13 +107,13 @@ test('resolveAuthToken generates and persists a token when unset', async (assert
             assert.equal(again.source, 'file');
             assert.equal(again.token, resolved.token);
 
-});
+        });
 
-} finally {
+    } finally {
 
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 

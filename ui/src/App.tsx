@@ -4,6 +4,7 @@ import {DockerPanel} from './components/DockerPanel.js';
 import {HistoryPanel} from './components/HistoryPanel.js';
 
 export function App(): JSX.Element {
+
     return (
         <div className="app">
             <Header />
@@ -14,4 +15,5 @@ export function App(): JSX.Element {
             </main>
         </div>
     );
+
 }

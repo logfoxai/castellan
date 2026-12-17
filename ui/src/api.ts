@@ -82,7 +82,7 @@ export async function rpc<T extends keyof API>(
 
         throw new Error(`RPC ${method} failed: ${response.status}`);
 
-}
+    }
 
     return response.json() as ReturnType<API[T]>;
 

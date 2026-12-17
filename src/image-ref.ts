@@ -12,7 +12,7 @@ export function parseImageRef(ref: string): ParsedImageRef | null {
 
         return null;
 
-}
+    }
 
     const tagMatch = /:([^/]+)$/.exec(ref);
     const tag = tagMatch ? tagMatch[1] : 'latest';
@@ -27,7 +27,7 @@ export function parseImageRef(ref: string): ParsedImageRef | null {
             tag,
         };
 
-}
+    }
 
     if (parts.length === 2) {
 
@@ -37,7 +37,7 @@ export function parseImageRef(ref: string): ParsedImageRef | null {
             tag,
         };
 
-}
+    }
 
     return {
         registry: 'docker.io',
@@ -53,7 +53,7 @@ export function normalizeRegistryHost(registry: string): string {
 
         return 'registry-1.docker.io';
 
-}
+    }
 
     return registry;
 

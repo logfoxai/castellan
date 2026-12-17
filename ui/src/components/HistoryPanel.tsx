@@ -2,6 +2,7 @@ import {usePolling} from '../hooks/usePolling.js';
 import {rpc} from '../api.js';
 
 export function HistoryPanel(): JSX.Element {
+
     const {data} = usePolling(() => rpc('history'), 10000);
     const events = (data?.events ?? []).slice(0, 50);
 
@@ -23,4 +24,5 @@ export function HistoryPanel(): JSX.Element {
             )}
         </section>
     );
+
 }

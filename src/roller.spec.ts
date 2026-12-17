@@ -60,7 +60,7 @@ function createDocker(pullStarted: {value: boolean}): DockerClient {
             pullStarted.value = true;
             await sleep(250);
 
-},
+        },
         tagImage: async () => undefined,
     } as unknown as DockerClient;
 
@@ -72,7 +72,7 @@ async function waitForPull(pullStarted: {value: boolean}): Promise<void> {
 
         await sleep(10);
 
-}
+    }
 
 }
 
@@ -134,12 +134,12 @@ test('reject waits for in-flight deploy then rejects and rolls back', async (ass
         assert.equal(roller.getStatus().services[0]?.currentDigest, 'sha256:known-good');
         assert.equal(roller.getStatus().services[0]?.state, 'stable');
 
-} finally {
+    } finally {
 
         roller.stop();
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -162,12 +162,12 @@ test('manual deploy disables polling for the service', async (assert) => {
         assert.equal(roller.getStatus().services[0]?.pollEnabled, false);
         assert.equal(state.getServicePollEnabled('api', true), false);
 
-} finally {
+    } finally {
 
         roller.stop();
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -181,7 +181,7 @@ function createFailingPullDocker(): DockerClient {
 
             throw new Error('pull failed');
 
-},
+        },
         tagImage: async () => undefined,
     } as unknown as DockerClient;
 
@@ -210,12 +210,12 @@ test('failed manual deploy does not disable polling', async (assert) => {
         assert.equal(roller.getStatus().services[0]?.pollEnabled, true);
         assert.equal(roller.getStatus().services[0]?.currentDigest, 'sha256:known-good');
 
-} finally {
+    } finally {
 
         roller.stop();
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -231,7 +231,7 @@ test('forceCheck skips services with polling disabled', async (assert) => {
 
             return {digest: 'sha256:new', pushedAt: null};
 
-},
+        },
         invalidate: () => undefined,
     };
     const roller = new Roller(config, registry, createDocker({value: false}), state);
@@ -243,12 +243,12 @@ test('forceCheck skips services with polling disabled', async (assert) => {
 
         assert.equal(manifestCalls, 0);
 
-} finally {
+    } finally {
 
         roller.stop();
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -275,12 +275,12 @@ test('syncDiscoveredServices respects persisted manual mode', async (assert) => 
             false,
         );
 
-} finally {
+    } finally {
 
         roller.stop();
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -304,12 +304,12 @@ test('syncDiscoveredServices auto-registers labeled services in label discovery 
             true,
         );
 
-} finally {
+    } finally {
 
         roller.stop();
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -324,11 +324,11 @@ function createToggleDiscoverDocker(includeWorker: {value: boolean}): DockerClie
 
                 containers.push(workerContainer());
 
-}
+            }
 
             return containers;
 
-},
+        },
         getLocalDigest: async () => 'sha256:known-good',
         composeUp: async () => undefined,
         pullImage: async () => undefined,
@@ -362,12 +362,12 @@ test('syncDiscoveredServices removes services when labels disappear', async (ass
         await roller.syncDiscoveredServices();
         assert.equal(roller.getStatus().services.some((entry) => entry.name === 'worker-1'), false);
 
-} finally {
+    } finally {
 
         roller.stop();
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 
@@ -394,12 +394,12 @@ test('syncDiscoveredServices refreshes runtime image metadata', async (assert) =
         assert.equal(after?.repository, 'myorg/api-v2');
         assert.equal(after?.tag, 'dev');
 
-} finally {
+    } finally {
 
         roller.stop();
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 });
 

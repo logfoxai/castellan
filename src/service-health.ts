@@ -11,7 +11,7 @@ export class DeployHealthError extends Error {
         super(`Health check failed for ${composeService}`);
         this.name = 'DeployHealthError';
 
-}
+    }
 
 }
 
@@ -23,7 +23,7 @@ export function containerReportsHealthy(
 
         return false;
 
-}
+    }
 
     const status = container.Status ?? '';
 
@@ -31,19 +31,19 @@ export function containerReportsHealthy(
 
         return false;
 
-}
+    }
 
     if (status.includes('healthy')) {
 
         return true;
 
-}
+    }
 
     if (status.includes('health:')) {
 
         return false;
 
-}
+    }
 
     return true;
 
@@ -84,7 +84,7 @@ export async function verifyDeployHealth(options: VerifyDeployHealthOptions): Pr
 
             throw new DeployHealthError(options.composeService);
 
-}
+        }
 
         options.beforeCheck?.();
 
@@ -94,11 +94,11 @@ export async function verifyDeployHealth(options: VerifyDeployHealthOptions): Pr
 
             return;
 
-}
+        }
 
         await sleepMs(pollIntervalMs);
 
-}
+    }
 
     options.beforeCheck?.();
     throw new DeployHealthError(options.composeService);
