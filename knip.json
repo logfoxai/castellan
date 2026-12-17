@@ -2,24 +2,26 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "workspaces": {
     ".": {
+      "ignoreBinaries": ["report"],
+      "ignoreIssues": {
+        "src/api.ts": ["exports"],
+        "src/auth-token.ts": ["exports"],
+        "src/label-discovery.ts": ["exports"],
+        "src/manifest.ts": ["exports"],
+        "src/service-health.ts": ["exports"],
+        "scripts/mock-dashboard.mjs": ["files"]
+      },
       "entry": [
         "src/**/*.spec.ts",
-        "scripts/*.{mjs,js,ts}"
+        "scripts/*.{mjs,cjs,js}"
       ],
       "project": [
-        "src/**/*.ts",
-        "scripts/**/*.{mjs,js,ts}"
-      ],
-      "ignoreDependencies": [
-      ],
-      "ignoreBinaries": [
-        "report"
+        "src/**/*.{ts,js,mjs}",
+        "scripts/**/*.{mjs,cjs,js}"
       ]
     },
     "ui": {
-      "project": [
-        "src/**/*.{ts,tsx}"
-      ]
+      "project": ["src/**/*.{ts,tsx}"]
     }
   }
 }

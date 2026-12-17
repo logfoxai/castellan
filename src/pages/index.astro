@@ -1,0 +1,132 @@
+---
+import {LinkButton} from '@astrojs/starlight/components';
+import CodeTabs from '@logfox/oss-docs/components/CodeTabs.astro';
+import SplashHero from '@logfox/oss-docs/components/SplashHero.astro';
+import SplashPage from '@logfox/oss-docs/components/SplashPage.astro';
+import DashboardScreenshot from '../components/DashboardScreenshot.astro';
+
+const composeYaml = `services:
+  castellan:
+    image: ghcr.io/logfoxai/castellan:latest
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./docker-compose.yml:/app/docker-compose.yml:ro
+      - ./castellan-state:/app/state
+
+  api-service:
+    image: ghcr.io/myorg/api-service:staging
+    labels:
+      ai.logfox.castellan.autoupdate: "true"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 10s
+      retries: 3
+`;
+
+const labelsYaml = `# Before (Watchtower)
+labels:
+  com.centurylinklabs.watchtower.enable: "true"
+
+# After (Castellan)
+labels:
+  ai.logfox.castellan.autoupdate: "true"
+`;
+
+const ciSh = `docker push ghcr.io/myorg/api-service:staging
+
+# Exits 0 once the new digest is healthy, 1 on rollback or timeout
+castellan watch api-service
+`;
+
+const codeTabs = [
+	{id: 'compose', label: 'docker-compose.yml', lang: 'yaml', code: composeYaml},
+	{id: 'labels', label: 'labels.yml', lang: 'yaml', code: labelsYaml},
+	{id: 'ci', label: 'ci.sh', lang: 'bash', code: ciSh},
+];
+---
+
+<SplashPage
+	title="Castellan | The Watchtower replacement for docker-compose"
+	description="Push an image and Castellan deploys it to your docker-compose stack, with health checks, automatic rollback, and a dashboard."
+>
+	<SplashHero meta={['docker-compose', 'Watchtower replacement', 'Beta', 'MIT']}>
+		Push-to-deploy for docker-compose
+		<Fragment slot="lead">
+			Castellan is the Watchtower replacement for docker-compose. It watches your registry and rolls
+			out each new image, with health checks, automatic rollback, and a dashboard.
+		</Fragment>
+		<Fragment slot="actions">
+			<LinkButton
+				href="/getting-started/"
+				variant="primary"
+				icon="right-arrow"
+				class="sl-link-button--forward"
+			>
+				Get started
+			</LinkButton>
+			<LinkButton href="/watchtower/" variant="secondary">Migrate from Watchtower</LinkButton>
+			<LinkButton href="https://github.com/logfoxai/castellan" variant="secondary" icon="github">
+				GitHub
+			</LinkButton>
+		</Fragment>
+	</SplashHero>
+
+	<div class="splash-home">
+		<DashboardScreenshot link="/dashboard/" linkAttrs={{title: 'Castellan dashboard documentation'}} />
+
+		<section class="splash__prose">
+			<h2>Watchtower, with a safety net</h2>
+			<p>
+				Watchtower is{' '}
+				<a href="https://github.com/containrrr/watchtower">archived and no longer maintained</a>,
+				and its own README says not to run it in production. Castellan replaces it with the same push-to-deploy loop, plus the safety net production needs:
+			</p>
+			<ul>
+				<li>
+					<strong>Health checks.</strong> Each rollout waits for your compose healthchecks before it
+					moves on.
+				</li>
+				<li>
+					<strong>Automatic rollback.</strong> A failed deploy returns to the last good digest and
+					rejects the bad one, so it is not retried.
+				</li>
+				<li>
+					<strong>Rolling restarts.</strong> Replicas restart one at a time, so a service stays up
+					during a deploy.
+				</li>
+				<li>
+					<strong>CI gate.</strong> <code>castellan watch</code> blocks your pipeline until the
+					rollout settles, and fails the job on rollback.
+				</li>
+				<li>
+					<strong>Dashboard.</strong> Service status, deployment history, container metrics, and
+					logs, served from the same container.
+				</li>
+			</ul>
+		</section>
+
+		<section class="splash__code">
+			<h2>Swap the sidecar</h2>
+			<p>
+				Replace the <code>watchtower</code> service with <code>castellan</code> and change one label
+				on each service you want managed. Registry auth comes from the host's{' '}
+				<code>docker login</code>, the same as before.
+			</p>
+			<CodeTabs files={codeTabs} defaultId="compose" label="Compose, labels, and CI examples" />
+			<p>
+				See <a href="/getting-started/">Getting started</a> for the full setup and{' '}
+				<a href="/watchtower/">Migrating from Watchtower</a> for the differences.
+			</p>
+		</section>
+
+		<section class="splash__prose">
+			<h2>Keep it on your private network</h2>
+			<p>
+				Castellan controls the Docker socket and can restart any labeled container. Never expose
+				port 3003 on the public internet. Bind it to Tailscale, a private VPN, or split DNS, and
+				use the shared API secret. See <a href="/security/">Security</a>.
+			</p>
+		</section>
+	</div>
+</SplashPage>
