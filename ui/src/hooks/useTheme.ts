@@ -8,7 +8,7 @@ function resolveTheme(theme: Theme): 'light' | 'dark' {
 
         return theme;
 
-}
+    }
     return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 
 }
@@ -21,17 +21,17 @@ export function useTheme(): {theme: Theme; setTheme: (theme: Theme) => void} {
 
             return 'system';
 
-}
+        }
         return (localStorage.getItem('castellan-theme') as Theme) || 'system';
 
-});
+    });
 
     useEffect(() => {
 
         document.documentElement.setAttribute('data-theme', resolveTheme(theme));
         localStorage.setItem('castellan-theme', theme);
 
-}, [theme]);
+    }, [theme]);
 
     useEffect(() => {
 
@@ -39,12 +39,12 @@ export function useTheme(): {theme: Theme; setTheme: (theme: Theme) => void} {
 
             return undefined;
 
-}
+        }
         const listener = (event: MediaQueryListEvent): void => {
 
             document.documentElement.setAttribute('data-theme', event.matches ? 'light' : 'dark');
 
-};
+        };
         const media = window.matchMedia('(prefers-color-scheme: light)');
 
         media.addEventListener('change', listener);
@@ -52,9 +52,9 @@ export function useTheme(): {theme: Theme; setTheme: (theme: Theme) => void} {
 
             media.removeEventListener('change', listener);
 
-};
+        };
 
-}, [theme]);
+    }, [theme]);
 
     return {theme, setTheme};
 

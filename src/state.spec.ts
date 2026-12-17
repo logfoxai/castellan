@@ -36,7 +36,7 @@ test('StateManager limits event and deployment history', async (assert) => {
 
         manager.appendEvent({at: new Date(), type: 'check', service: 'api', message: `event ${i}`});
 
-}
+    }
 
     assert.equal(manager.getEvents().length, 500);
 
@@ -44,7 +44,7 @@ test('StateManager limits event and deployment history', async (assert) => {
 
         manager.appendDeployment('api', {digest: `sha256:${i}`, outcome: 'success'});
 
-}
+    }
 
     assert.equal(manager.getDeployments('api').length, 100);
     assert.equal(manager.getDeployments('api')[0]?.digest, 'sha256:109');

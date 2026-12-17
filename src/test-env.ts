@@ -10,7 +10,7 @@ export async function withEnv<T>(vars: Record<string, string | undefined>, fn: (
 
         release = resolve;
 
-});
+    });
 
     const previous: Record<string, string | undefined> = {};
 
@@ -22,19 +22,19 @@ export async function withEnv<T>(vars: Record<string, string | undefined>, fn: (
 
             delete process.env[name];
 
-} else {
+        } else {
 
             process.env[name] = value;
 
-}
+        }
 
-}
+    }
 
     try {
 
         return await fn();
 
-} finally {
+    } finally {
 
         for (const [name, value] of Object.entries(previous)) {
 
@@ -42,16 +42,16 @@ export async function withEnv<T>(vars: Record<string, string | undefined>, fn: (
 
                 delete process.env[name];
 
-} else {
+            } else {
 
                 process.env[name] = value;
 
-}
+            }
 
-}
+        }
 
         release();
 
-}
+    }
 
 }

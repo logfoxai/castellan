@@ -22,7 +22,7 @@ function mountDashboard(app: express.Express, authToken?: string): void {
 
         return;
 
-}
+    }
 
     app.use(express.static(UI_DIR));
     app.get('*', (_req, res) => {
@@ -36,11 +36,11 @@ function mountDashboard(app: express.Express, authToken?: string): void {
 
             res.cookie(SESSION_COOKIE, authToken, {httpOnly: true, sameSite: 'strict', path: '/'});
 
-}
+        }
 
         res.sendFile(path.join(UI_DIR, 'index.html'));
 
-});
+    });
 
 }
 
@@ -61,7 +61,7 @@ async function startApiServer(
             + 'The dashboard sets a session cookie automatically — no login UI.',
         );
 
-}
+    }
 
     const app = express();
 
@@ -73,11 +73,11 @@ async function startApiServer(
         app.use('/assets', express.static(ASSETS_DIR));
         mountDashboard(app, auth.token);
 
-} else {
+    } else {
 
         console.log('Dashboard disabled in config; RPC API only on /v1');
 
-}
+    }
 
     const port = process.env.PORT ? Number(process.env.PORT) : api.port;
 
@@ -85,7 +85,7 @@ async function startApiServer(
 
         console.log(`Castellan listening on port ${port}`);
 
-});
+    });
 
 }
 
@@ -112,7 +112,7 @@ async function main(): Promise<void> {
 
         return;
 
-}
+    }
 
     await startApiServer(config.api, statePath, roller, docker);
 

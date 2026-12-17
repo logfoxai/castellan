@@ -25,7 +25,7 @@ async function resolveComposeServices(
 
         return service.composeServices;
 
-}
+    }
 
     const containers = await ctx.docker.listContainers();
     const resolved = listComposeServiceNamesForImage(containers, service, ctx.config.compose);
@@ -36,7 +36,7 @@ async function resolveComposeServices(
             `No compose services found running ${service.registry}/${service.repository}:${service.tag}`,
         );
 
-}
+    }
 
     return resolved;
 
@@ -68,7 +68,7 @@ async function restartComposeServices(
         await ctx.withComposeLock(() => ctx.docker.composeUp(composeService, ctx.config.compose));
         await verifyComposeServiceHealth(ctx, service, composeService);
 
-}
+    }
 
 }
 
@@ -106,7 +106,7 @@ export async function deployManagedService(
 
         throw new Error(`Refusing to deploy rejected digest ${desiredDigest}`);
 
-}
+    }
 
     const current = await ctx.docker.getLocalDigest(service.registry, service.repository, service.tag);
 
@@ -119,7 +119,7 @@ export async function deployManagedService(
 
         return;
 
-}
+    }
 
     await recordHealthyBaselineIfNeeded(ctx, service, current);
 
@@ -143,7 +143,7 @@ export async function rollbackManagedService(
 
         return markStableIfAlreadySuccessful(ctx, service, runtime);
 
-}
+    }
 
     runtime.state = 'rollback';
     ctx.recordEvent('rollback', service.name, `Rolling back to ${targetDigest}`);
@@ -187,7 +187,7 @@ async function markStableIfAlreadySuccessful(
 
         return true;
 
-}
+    }
 
     runtime.state = 'failed';
     runtime.lastError = 'No previous successful deployment to roll back to';
@@ -215,11 +215,11 @@ async function attemptRollback(
 
                 throw new Error('No previous successful deployment to roll back to');
 
-}
+            }
 
             return;
 
-} catch (err) {
+        } catch (err) {
 
             const message = err instanceof Error ? err.message : String(err);
 
@@ -230,15 +230,15 @@ async function attemptRollback(
                 runtime.state = 'failed';
                 runtime.lastError = `Rollback failed after ${maxAttempts} attempts: ${message}`;
                 ctx.recordEvent('failure', service.name, runtime.lastError);
-                throw new Error(runtime.lastError);
+                throw new Error(runtime.lastError, {cause: err});
 
-}
+            }
 
             await sleep(5000);
 
-}
+        }
 
-}
+    }
 
 }
 
@@ -256,7 +256,7 @@ async function recordHealthyBaselineIfNeeded(
 
         return;
 
-}
+    }
 
     const composeServices = await resolveComposeServices(ctx, service);
 
@@ -272,9 +272,9 @@ async function recordHealthyBaselineIfNeeded(
 
             return;
 
-}
+        }
 
-}
+    }
 
     ctx.state.appendDeployment(service.name, {digest: currentDigest, outcome: 'success'});
 
@@ -317,7 +317,7 @@ export async function handleDeployFailure(
         ctx.state.appendDeployment(service.name, {digest: failedDigest, outcome: 'failed', reject: true});
         ctx.syncRejectedDigests(runtime);
 
-}
+    }
 
     await attemptRollback(ctx, service, runtime);
 
@@ -352,7 +352,7 @@ export function createDeploymentContext(
 
             return findNewestRunningComposeContainer(containers, serviceName, config.compose);
 
-},
+        },
         ...hooks,
     };
 

@@ -15,7 +15,7 @@ class FakeRegistry implements Registry {
             pushedAt: null,
         };
 
-}
+    }
 
 }
 

@@ -29,7 +29,7 @@ export async function resolveAuthToken(
 
         return {token: configToken, source: 'config'};
 
-}
+    }
 
     const envToken = process.env[AUTH_TOKEN_ENV]?.trim();
 
@@ -37,7 +37,7 @@ export async function resolveAuthToken(
 
         return {token: envToken, source: 'env'};
 
-}
+    }
 
     const stateDir = path.dirname(stateFilePath);
     const tokenFilePath = path.join(stateDir, AUTH_TOKEN_FILENAME);
@@ -50,9 +50,9 @@ export async function resolveAuthToken(
 
             return {token, source: 'file', tokenFilePath};
 
-}
+        }
 
-}
+    }
 
     const token = generateAuthToken();
 

@@ -48,7 +48,7 @@ test('managedServiceMatchesImage compares normalized registry hosts', (assert) =
 
         return;
 
-}
+    }
 
     assert.equal(
         managedServiceMatchesImage(

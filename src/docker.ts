@@ -25,13 +25,13 @@ export class DockerClient {
 
         this.docker = new Docker({socketPath});
 
-}
+    }
 
     async listContainers(): Promise<ContainerInfoWithSize[]> {
 
         return this.docker.listContainers({all: true, size: true});
 
-}
+    }
 
     async getAllStats(): Promise<ContainerStat[]> {
 
@@ -45,26 +45,26 @@ export class DockerClient {
 
             return parseStatsOutput(stdout);
 
-} catch (err) {
+        } catch (err) {
 
             console.error('Failed to collect container stats:', err instanceof Error ? err.message : err);
             return [];
 
-}
+        }
 
-}
+    }
 
     async listImages(): Promise<ImageInfo[]> {
 
         return this.docker.listImages();
 
-}
+    }
 
     async listNetworks(): Promise<NetworkInspectInfo[]> {
 
         return this.docker.listNetworks();
 
-}
+    }
 
     async listVolumes(): Promise<VolumeInspectInfo[]> {
 
@@ -72,13 +72,13 @@ export class DockerClient {
 
         return result.Volumes ?? [];
 
-}
+    }
 
     async getInfo(): Promise<unknown> {
 
         return this.docker.info();
 
-}
+    }
 
     async getContainerStats(containerId: string): Promise<unknown> {
 
@@ -87,7 +87,7 @@ export class DockerClient {
 
         return stats;
 
-}
+    }
 
     async getContainerLogs(containerId: string, tail: number): Promise<string> {
 
@@ -101,7 +101,7 @@ export class DockerClient {
 
         return stream.toString();
 
-}
+    }
 
     async getEvents(sinceSeconds: number): Promise<unknown[]> {
 
@@ -118,7 +118,7 @@ export class DockerClient {
 
             return [];
 
-}
+        }
 
         return stdout
             .trim()
@@ -126,7 +126,7 @@ export class DockerClient {
             .filter((line: string) => line.trim())
             .map((line: string) => JSON.parse(line) as unknown);
 
-}
+    }
 
     async pullImage(image: string): Promise<void> {
 
@@ -142,15 +142,15 @@ export class DockerClient {
 
                     return;
 
-}
+                }
 
                 resolve();
 
-});
+            });
 
-});
+        });
 
-}
+    }
 
     async tagImage(source: string, target: string): Promise<void> {
 
@@ -159,7 +159,7 @@ export class DockerClient {
 
         await image.tag({repo, tag});
 
-}
+    }
 
     async manifestInspect(registry: string, repository: string, tag: string): Promise<RegistryManifest> {
 
@@ -175,7 +175,7 @@ export class DockerClient {
             pushedAt: null,
         };
 
-}
+    }
 
     async getLocalDigest(registry: string, repository: string, tag: string): Promise<string | null> {
 
@@ -190,13 +190,13 @@ export class DockerClient {
 
                 return digest;
 
-}
+            }
 
-}
+        }
 
         return null;
 
-}
+    }
 
     private async tryGetLocalDigest(registry: string, repository: string, tag: string): Promise<string | null> {
 
@@ -211,20 +211,20 @@ export class DockerClient {
 
                 return digests[0].split('@')[1] ?? null;
 
-}
+            }
 
             const prefix = `${registry}/${repository}@`;
             const digest = digests.find((repoDigest) => repoDigest.startsWith(prefix))?.split('@')[1];
 
             return digest ?? null;
 
-} catch {
+        } catch {
 
             return null;
 
-}
+        }
 
-}
+    }
 
 
     async composeUp(
@@ -234,7 +234,7 @@ export class DockerClient {
 
         await this.runCompose(compose, 'up', '-d', service);
 
-}
+    }
 
     private async runCompose(
         compose: ComposeConfig,
@@ -247,7 +247,7 @@ export class DockerClient {
 
             commandArgs.push('--env-file', compose.envFile);
 
-}
+        }
 
         commandArgs.push(...args);
 
@@ -257,15 +257,15 @@ export class DockerClient {
 
             console.error(stderr.trim());
 
-}
+        }
 
         if (stdout && stdout.trim()) {
 
             console.log(stdout.trim());
 
-}
+        }
 
-}
+    }
 
 }
 
@@ -277,7 +277,7 @@ function parseImageRef(ref: string): {repo: string; tag: string} {
 
         throw new Error(`Image ref must include a tag: ${ref}`);
 
-}
+    }
 
     return {
         repo: ref.slice(0, lastColon),

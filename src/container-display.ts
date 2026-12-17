@@ -11,7 +11,7 @@ export function formatContainerDisplayName(rawName: string): string {
 
         return rawName;
 
-}
+    }
 
     const service = withoutReplica.slice(separator + 1);
 

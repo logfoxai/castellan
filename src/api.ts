@@ -11,7 +11,7 @@ export function createRouter(roller: RollerPort, docker: DockerClient, authToken
 
         res.status(200).send('OK');
 
-});
+    });
 
     router.post('/:method', requireAuth(authToken), async (req, res, next) => {
 
@@ -24,26 +24,27 @@ export function createRouter(roller: RollerPort, docker: DockerClient, authToken
                 res.status(404).json({error: `Unknown method: ${method}`});
                 return;
 
-}
+            }
 
             const result = await dispatchMethod(method, req.body, roller, docker);
 
             res.json(result);
 
-} catch (err) {
+        } catch (err) {
 
             next(err);
 
-}
+        }
 
-});
+    });
 
-    router.use((err: Error, _req: Request, res: Response, __next: NextFunction) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Express detects error handlers by arity
+    router.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 
         console.error(err);
         res.status(500).json({error: err.message});
 
-});
+    });
 
     return router;
 
@@ -57,7 +58,7 @@ export function readCookie(header: string | undefined, name: string): string | u
 
         return undefined;
 
-}
+    }
 
     for (const part of header.split(';')) {
 
@@ -67,9 +68,9 @@ export function readCookie(header: string | undefined, name: string): string | u
 
             return decodeURIComponent(rest.join('='));
 
-}
+        }
 
-}
+    }
 
     return undefined;
 
@@ -84,7 +85,7 @@ export function isAuthorized(
 
         return true;
 
-}
+    }
 
     const bearer = (headers.authorization ?? '').replace(/^Bearer\s+/i, '');
 
@@ -92,7 +93,7 @@ export function isAuthorized(
 
         return true;
 
-}
+    }
 
     return readCookie(headers.cookie, SESSION_COOKIE) === authToken;
 
@@ -107,11 +108,11 @@ function requireAuth(authToken: string | undefined) {
             next();
             return;
 
-}
+        }
 
         res.status(401).json({error: 'Unauthorized'});
 
-};
+    };
 
 }
 
@@ -126,7 +127,7 @@ export async function dispatchMethod(
 
         return dispatchDockerMethod(method, docker, body);
 
-}
+    }
 
     return dispatchRollerMethod(method, body, roller);
 
@@ -140,21 +141,21 @@ const ROLLER_METHODS: Partial<Record<ApiMethod, (roller: RollerPort, body: unkno
 
         return {ok: true};
 
-},
+    },
     pause: async (roller) => {
 
         roller.pause();
 
         return {paused: roller.getStatus().paused};
 
-},
+    },
     resume: async (roller) => {
 
         roller.resume();
 
         return {paused: roller.getStatus().paused};
 
-},
+    },
     deploy: async (roller, body) => deploy(roller, body),
     reject: async (roller, body) => reject(roller, body),
     setPollEnabled: async (roller, body) => setPollEnabled(roller, body),
@@ -174,7 +175,7 @@ async function dispatchRollerMethod(
 
         throw new Error(`Unknown method: ${method}`);
 
-}
+    }
 
     return handler(roller, body);
 
@@ -200,7 +201,7 @@ async function deploy(roller: RollerPort, body: unknown): Promise<{ok: boolean}>
 
         throw new Error('Expected body with string service and digest properties');
 
-}
+    }
 
     const service = readService(body);
     const digest = (body as {digest: unknown}).digest;
@@ -209,7 +210,7 @@ async function deploy(roller: RollerPort, body: unknown): Promise<{ok: boolean}>
 
         throw new Error('Expected body with string service and digest properties');
 
-}
+    }
 
     const ok = await roller.deploy(service, digest);
 
@@ -223,7 +224,7 @@ async function reject(roller: RollerPort, body: unknown): Promise<{ok: boolean}>
 
         throw new Error('Expected body with string service and digest properties');
 
-}
+    }
 
     const service = readService(body);
     const digest = (body as {digest: unknown}).digest;
@@ -232,7 +233,7 @@ async function reject(roller: RollerPort, body: unknown): Promise<{ok: boolean}>
 
         throw new Error('Expected body with string service and digest properties');
 
-}
+    }
 
     const ok = await roller.reject(service, digest);
 
@@ -246,7 +247,7 @@ async function setPollEnabled(roller: RollerPort, body: unknown): Promise<{ok: b
 
         throw new Error('Expected body with string service and boolean enabled properties');
 
-}
+    }
 
     const service = readService(body);
     const enabled = (body as {enabled: unknown}).enabled;
@@ -255,7 +256,7 @@ async function setPollEnabled(roller: RollerPort, body: unknown): Promise<{ok: b
 
         throw new Error('Expected body with string service and boolean enabled properties');
 
-}
+    }
 
     const ok = await roller.setPollEnabled(service, enabled);
 
@@ -279,7 +280,7 @@ function readService(body: unknown): string {
 
         throw new Error('Expected body with a string service property');
 
-}
+    }
 
     return body.service;
 

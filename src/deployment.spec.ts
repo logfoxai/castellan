@@ -98,7 +98,7 @@ function createContext(
 
             runtime.rejectedDigests = state.getRejectedDigests(runtime.name);
 
-},
+        },
     };
 
 }
@@ -121,11 +121,11 @@ async function withEmptyState(
 
         await fn(createContext(state, runtime, track), state, runtime, track);
 
-} finally {
+    } finally {
 
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 }
 
@@ -150,11 +150,11 @@ async function withContext(
 
         await fn(createContext(state, runtime, track), state, runtime, track);
 
-} finally {
+    } finally {
 
         await rm(dir, {recursive: true, force: true});
 
-}
+    }
 
 }
 
@@ -173,7 +173,7 @@ test('handleDeployFailure does not reject digest for infrastructure errors', asy
         assert.equal(state.getRejectedDigests('api').length, 0);
         assert.equal(runtime.rejectedDigests.length, 0);
 
-});
+    });
 
 });
 
@@ -185,7 +185,7 @@ test('deployManagedService pulls the requested digest', async (assert) => {
 
         assert.equal(track.pullImage, 'ghcr.io/myorg/api@sha256:new');
 
-});
+    });
 
 });
 
@@ -200,7 +200,7 @@ test('deployManagedService records healthy current digest before updating when n
         assert.equal(digests.includes('sha256:old'), true);
         assert.equal(digests.includes('sha256:new'), true);
 
-});
+    });
 
 });
 
@@ -216,7 +216,7 @@ test('deployManagedService does not duplicate baseline when digest is already li
 
         assert.equal(oldEntries.length, 1);
 
-});
+    });
 
 });
 
@@ -243,11 +243,11 @@ test('deployManagedService skips baseline when current containers are unhealthy'
                         Labels: {},
                     } as unknown as ContainerInfo;
 
-}
+                }
 
                 return healthyContainer();
 
-},
+            },
         };
 
         await deployManagedService(unhealthyCtx, baseService, 'sha256:new', runtime);
@@ -255,7 +255,7 @@ test('deployManagedService skips baseline when current containers are unhealthy'
         assert.equal(state.hasDeploymentDigest('api', 'sha256:old'), false);
         assert.equal(state.getDeployments('api')[0]?.digest, 'sha256:new');
 
-});
+    });
 
 });
 
@@ -280,6 +280,6 @@ test('handleDeployFailure rejects digest after health verification fails', async
             true,
         );
 
-});
+    });
 
 });
