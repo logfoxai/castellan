@@ -18,7 +18,7 @@ After CI pushes the image, use the **[Castellan CLI](./cli.md)** so the job asks
 
 ```yaml
 - run: |
-    npm install -g castellan-cli
+    npm install -g castellan
     castellan watch api-service
   env:
     CASTELLAN_URL: http://castellan.example:8443

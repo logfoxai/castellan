@@ -69,7 +69,7 @@ Write mutations are shipped. Optional follow-up:
 | Manual deploy | Sets `pollEnabled: false` for the service until operator re-enables auto |
 | Auto mode | Poll chases the rolling registry tag |
 
-Optional future: dedicated `pinnedDigest` field and clearer unpin UX. Not required for CI — `forceCheck` and castellan-cli `watch` remain the contract.
+Optional future: dedicated `pinnedDigest` field and clearer unpin UX. Not required for CI — `forceCheck` and `castellan watch` remain the contract.
 
 ---
 
@@ -219,7 +219,7 @@ Lower priority than observability + MCP:
 
 - Operator or CI can deploy a **specific digest** without SSH
 - Bad digests are rejected via `reject`; internal rollback reuses one deploy pipeline
-- `forceCheck` and castellan-cli `watch` remain stable for CI
+- `forceCheck` and `castellan watch` remain stable for CI
 
 **Read track** — remaining
 
