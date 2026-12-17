@@ -50,7 +50,7 @@ function usePoller<T>(
                     setData(result);
                     setError(null);
 
-}
+                }
 
             } catch (err) {
 
@@ -58,7 +58,7 @@ function usePoller<T>(
 
                     setError(err instanceof Error ? err : new Error(String(err)));
 
-}
+                }
 
             } finally {
 
@@ -66,11 +66,11 @@ function usePoller<T>(
 
                     setLoading(false);
 
-}
+                }
 
-}
+            }
 
-};
+        };
 
         load();
 
@@ -81,7 +81,7 @@ function usePoller<T>(
             cancelled = true;
             clearInterval(id);
 
-};
+        };
 
     }, [intervalMs, tick, setData, setError, setLoading]);
 

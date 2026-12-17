@@ -36,7 +36,7 @@ export class StateManager {
             events: [],
         };
 
-}
+    }
 
     async load(): Promise<void> {
 
@@ -44,7 +44,7 @@ export class StateManager {
 
             return;
 
-}
+        }
 
         try {
 
@@ -58,15 +58,15 @@ export class StateManager {
             this.state = parsePersistedState(parsed);
             this.dirty = migrated;
 
-} catch (err) {
+        } catch (err) {
 
             console.error(`Failed to load state from ${this.filePath}:`, err);
             this.state = emptyState();
             this.dirty = true;
 
-}
+        }
 
-}
+    }
 
     getServicePollEnabled(service: string, defaultEnabled = true): boolean {
 
@@ -76,18 +76,18 @@ export class StateManager {
 
             return defaultEnabled;
 
-}
+        }
 
         return value;
 
-}
+    }
 
     setServicePollEnabled(service: string, enabled: boolean): void {
 
         this.state.pollEnabled[service] = enabled;
         this.dirty = true;
 
-}
+    }
 
     save(): Promise<void> {
 
@@ -97,7 +97,7 @@ export class StateManager {
 
         return queued;
 
-}
+    }
 
     private async write(): Promise<void> {
 
@@ -118,16 +118,16 @@ export class StateManager {
                 await writeFile(temp, data, 'utf8');
                 await rename(temp, this.filePath);
 
-} catch (err) {
+            } catch (err) {
 
                 this.dirty = true;
                 throw err;
 
-}
+            }
 
-}
+        }
 
-}
+    }
 
     appendDeployment(
         service: string,
@@ -146,19 +146,19 @@ export class StateManager {
         this.state.deployments[service] = [record, ...existing].slice(0, MAX_DEPLOYMENTS_PER_SERVICE);
         this.dirty = true;
 
-}
+    }
 
     getDeployments(service: string): ServiceDeployment[] {
 
         return [...(this.state.deployments[service] ?? [])];
 
-}
+    }
 
     hasDeploymentDigest(service: string, digest: string): boolean {
 
         return this.getDeployments(service).some((deployment) => deployment.digest === digest);
 
-}
+    }
 
     getRejectedDigests(service: string): string[] {
 
@@ -170,13 +170,13 @@ export class StateManager {
 
                 rejected.add(deployment.digest);
 
-}
+            }
 
-}
+        }
 
         return [...rejected];
 
-}
+    }
 
     isDigestRejected(service: string, digest: string): boolean {
 
@@ -184,7 +184,7 @@ export class StateManager {
             (deployment) => deployment.digest === digest && deployment.reject,
         );
 
-}
+    }
 
     setDigestRejected(service: string, digest: string, rejected: boolean): void {
 
@@ -199,17 +199,17 @@ export class StateManager {
 
                     deployment.reject = true;
 
-} else {
+                } else {
 
                     delete deployment.reject;
 
-}
+                }
 
                 updated = true;
 
-}
+            }
 
-}
+        }
 
         if (!updated && rejected) {
 
@@ -217,15 +217,15 @@ export class StateManager {
 
             return;
 
-}
+        }
 
         if (updated) {
 
             this.dirty = true;
 
-}
+        }
 
-}
+    }
 
     isSuccessfulDeployment(service: string, digest: string): boolean {
 
@@ -237,7 +237,7 @@ export class StateManager {
             ),
         );
 
-}
+    }
 
     findRollbackDigest(service: string, currentDigest: string | null): string | null {
 
@@ -245,7 +245,7 @@ export class StateManager {
 
             return null;
 
-}
+        }
 
         const deployments = this.getDeployments(service);
         const currentIndex = deployments.findIndex((deployment) => deployment.digest === currentDigest);
@@ -256,7 +256,7 @@ export class StateManager {
                 (deployment) => deployment.outcome === 'success' && !deployment.reject,
             )?.digest ?? null;
 
-}
+        }
 
         return deployments.find(
             (deployment) => (
@@ -266,7 +266,7 @@ export class StateManager {
             ),
         )?.digest ?? null;
 
-}
+    }
 
     appendEvent(event: DeploymentEvent): void {
 
@@ -281,11 +281,11 @@ export class StateManager {
 
             this.state.events = this.state.events.slice(0, MAX_EVENTS);
 
-}
+        }
 
         this.dirty = true;
 
-}
+    }
 
     getEvents(): DeploymentEvent[] {
 
@@ -296,7 +296,7 @@ export class StateManager {
             message: event.message,
         }));
 
-}
+    }
 
 }
 
@@ -320,7 +320,7 @@ function parsePersistedState(parsed: Partial<PersistedState> & {
 
         return migrateState(parsed);
 
-}
+    }
 
     return {
         version: CURRENT_VERSION,

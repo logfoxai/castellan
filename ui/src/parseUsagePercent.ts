@@ -5,7 +5,7 @@ export function parseUsagePercent(value: string | undefined): number | null {
 
         return null;
 
-}
+    }
 
     const parsed = Number.parseFloat(value.replace('%', '').trim());
 

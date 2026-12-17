@@ -49,11 +49,11 @@ test('verifyDeployHealth waits for docker health before succeeding', async (asse
 
                 return runningContainer('Up 1 minute (health: starting)');
 
-}
+            }
 
             return runningContainer('Up 1 minute (healthy)');
 
-},
+        },
         sleepFn: async () => undefined,
     });
 
@@ -75,11 +75,11 @@ test('verifyDeployHealth fails when the container never becomes healthy', async 
             sleepFn: async () => undefined,
         });
 
-} catch (err) {
+    } catch (err) {
 
         error = err as Error;
 
-}
+    }
 
     assert.equal(error?.message, 'Health check failed for worker');
 

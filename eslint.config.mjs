@@ -120,7 +120,7 @@ export default tseslint.config(
             'template-curly-spacing': 'error',
 
             camelcase: 'off',
-            indent: 'off',
+            indent: ['error', 4],
             'no-unused-vars': 'off',
             'no-useless-constructor': 'off',
             semi: 'off',

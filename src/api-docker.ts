@@ -73,28 +73,28 @@ export async function dispatchDockerMethod(
 
     switch (method) {
 
-        case 'dockerContainers':
-            return {containers: (await docker.listContainers()).map(toContainerRow)};
-        case 'dockerStatsAll':
-            return {stats: await docker.getAllStats()};
-        case 'dockerImages':
-            return {images: await docker.listImages()};
-        case 'dockerNetworks':
-            return {networks: await docker.listNetworks()};
-        case 'dockerVolumes':
-            return {volumes: await docker.listVolumes()};
-        case 'dockerLogs':
-            return dockerLogs(docker, body);
-        case 'dockerStats':
-            return dockerStats(docker, body);
-        case 'dockerInfo':
-            return {info: await docker.getInfo()};
-        case 'dockerEvents':
-            return dockerEvents(docker, body);
-        default:
-            throw new Error(`Unknown method: ${method}`);
+    case 'dockerContainers':
+        return {containers: (await docker.listContainers()).map(toContainerRow)};
+    case 'dockerStatsAll':
+        return {stats: await docker.getAllStats()};
+    case 'dockerImages':
+        return {images: await docker.listImages()};
+    case 'dockerNetworks':
+        return {networks: await docker.listNetworks()};
+    case 'dockerVolumes':
+        return {volumes: await docker.listVolumes()};
+    case 'dockerLogs':
+        return dockerLogs(docker, body);
+    case 'dockerStats':
+        return dockerStats(docker, body);
+    case 'dockerInfo':
+        return {info: await docker.getInfo()};
+    case 'dockerEvents':
+        return dockerEvents(docker, body);
+    default:
+        throw new Error(`Unknown method: ${method}`);
 
-}
+    }
 
 }
 

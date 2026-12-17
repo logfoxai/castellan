@@ -17,7 +17,7 @@ function hasDiscoveryLabel(labels: Record<string, string> | undefined): boolean 
 
         return false;
 
-}
+    }
 
     const castellan = labels[CASTELLAN_AUTUPDATE_LABEL];
 
@@ -72,7 +72,7 @@ function buildService(container: ContainerInfo): ManagedService | null {
 
         return null;
 
-}
+    }
 
     const parsed = parseImageRef(imageRef);
 
@@ -80,7 +80,7 @@ function buildService(container: ContainerInfo): ManagedService | null {
 
         return null;
 
-}
+    }
 
     const group = container.Labels?.[CASTELLAN_GROUP_LABEL]?.trim();
 

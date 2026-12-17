@@ -59,9 +59,9 @@ export class Roller implements RollerPort {
             this.syncRejectedDigests(runtime);
             this.runtimes.set(service.name, runtime);
 
-}
+        }
 
-}
+    }
 
     async syncDiscoveredServices(): Promise<void> {
 
@@ -81,7 +81,7 @@ export class Roller implements RollerPort {
 
             this.applyDiscoveredMetadata(existing, service);
 
-}
+        }
 
         this.managedServices = this.managedServices.filter((service) => {
 
@@ -89,7 +89,7 @@ export class Roller implements RollerPort {
 
                 return true;
 
-}
+            }
 
             // Logical name is identity — a rename (e.g. adding/changing group)
             // drops the old unit's runtime. Persisted history under the old name
@@ -99,9 +99,9 @@ export class Roller implements RollerPort {
 
             return false;
 
-});
+        });
 
-}
+    }
 
     private applyDiscoveredMetadata(existing: ManagedService, service: ManagedService): void {
 
@@ -116,13 +116,13 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         runtime.registry = service.registry;
         runtime.repository = service.repository;
         runtime.tag = service.tag;
 
-}
+    }
 
     getStatus(): RollerStatus {
 
@@ -131,31 +131,31 @@ export class Roller implements RollerPort {
             services: Array.from(this.runtimes.values()),
         };
 
-}
+    }
 
     getEvents(): DeploymentEvent[] {
 
         return this.state.getEvents();
 
-}
+    }
 
     getDeployments(serviceName: string): ServiceDeployment[] {
 
         return this.state.getDeployments(serviceName);
 
-}
+    }
 
     pause(): void {
 
         this.paused = true;
 
-}
+    }
 
     resume(): void {
 
         this.paused = false;
 
-}
+    }
 
     async forceCheck(): Promise<void> {
 
@@ -167,7 +167,7 @@ export class Roller implements RollerPort {
 
                 continue;
 
-}
+            }
 
             this.registry.invalidate?.({
                 registry: service.registry,
@@ -175,7 +175,7 @@ export class Roller implements RollerPort {
                 tag: service.tag,
             });
 
-}
+        }
 
         if (this.checkingAll) {
 
@@ -183,11 +183,11 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         await this.checkAll();
 
-}
+    }
 
     async deploy(serviceName: string, digest: string): Promise<boolean> {
 
@@ -199,7 +199,7 @@ export class Roller implements RollerPort {
 
                 throw new Error(`Refusing to deploy rejected digest ${digest}`);
 
-}
+            }
 
             const current = runtime.currentDigest
                 ?? await this.docker.getLocalDigest(service.registry, service.repository, service.tag);
@@ -213,38 +213,38 @@ export class Roller implements RollerPort {
 
                 return true;
 
-}
+            }
 
             try {
 
                 await deployManagedService(this.deployment, service, digest, runtime);
 
-} catch (err) {
+            } catch (err) {
 
                 await handleDeployFailure(this.deployment, service, digest, runtime, err);
 
                 // Success means the requested digest is live. A stable rollback is not ok.
                 return runtime.currentDigest === digest;
 
-} finally {
+            } finally {
 
                 await this.state.save();
 
-}
+            }
 
             return true;
 
-});
+        });
 
         if (ok && this.getRuntime(serviceName).currentDigest === digest) {
 
             await this.disableServicePoll(serviceName, 'Polling paused after manual deploy');
 
-}
+        }
 
         return ok;
 
-}
+    }
 
     async reject(serviceName: string, digest: string): Promise<boolean> {
 
@@ -266,15 +266,15 @@ export class Roller implements RollerPort {
 
                 return ok;
 
-}
+            }
 
             await this.state.save();
 
             return true;
 
-});
+        });
 
-}
+    }
 
     async setPollEnabled(serviceName: string, enabled: boolean): Promise<boolean> {
 
@@ -282,7 +282,7 @@ export class Roller implements RollerPort {
 
             await this.ensureManagedService(serviceName);
 
-}
+        }
 
         const runtime = this.getRuntime(serviceName);
 
@@ -297,7 +297,7 @@ export class Roller implements RollerPort {
 
         return true;
 
-}
+    }
 
     private async disableServicePoll(serviceName: string, message: string): Promise<void> {
 
@@ -308,7 +308,7 @@ export class Roller implements RollerPort {
         this.recordEvent('check', serviceName, message);
         await this.state.save();
 
-}
+    }
 
     private async runServiceMutation(
         serviceName: string,
@@ -321,19 +321,19 @@ export class Roller implements RollerPort {
 
             throw new Error(`Unknown service: ${serviceName}`);
 
-}
+        }
 
         if (this.locks.get(serviceName)) {
 
             await this.waitForServiceUnlock(serviceName);
 
-}
+        }
 
         if (this.locks.get(serviceName)) {
 
             return false;
 
-}
+        }
 
         this.locks.set(serviceName, true);
 
@@ -341,13 +341,13 @@ export class Roller implements RollerPort {
 
             return await fn(service);
 
-} finally {
+        } finally {
 
             this.locks.delete(serviceName);
 
-}
+        }
 
-}
+    }
 
     start(): void {
 
@@ -355,7 +355,7 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         this.running = true;
 
@@ -368,11 +368,11 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         this.scheduleNext();
 
-}
+    }
 
     stop(): void {
 
@@ -383,9 +383,9 @@ export class Roller implements RollerPort {
             clearTimeout(this.timeout);
             this.timeout = null;
 
-}
+        }
 
-}
+    }
 
     private scheduleNext(): void {
 
@@ -393,7 +393,7 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         const delay = this.config.poll.intervalMs + (Math.random() * this.config.poll.jitterMs);
 
@@ -401,9 +401,9 @@ export class Roller implements RollerPort {
 
             void this.tick();
 
-}, delay);
+        }, delay);
 
-}
+    }
 
     private async tick(): Promise<void> {
 
@@ -411,11 +411,11 @@ export class Roller implements RollerPort {
 
             await this.checkAll();
 
-}
+        }
 
         this.scheduleNext();
 
-}
+    }
 
     private async withComposeLock<T>(fn: () => Promise<T>): Promise<T> {
 
@@ -425,7 +425,7 @@ export class Roller implements RollerPort {
 
         return run;
 
-}
+    }
 
     private async checkAll(): Promise<void> {
 
@@ -433,7 +433,7 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         this.checkingAll = true;
 
@@ -445,9 +445,9 @@ export class Roller implements RollerPort {
 
                 await this.checkService(service);
 
-}
+            }
 
-} finally {
+        } finally {
 
             this.checkingAll = false;
 
@@ -456,11 +456,11 @@ export class Roller implements RollerPort {
                 this.forceCheckPending = false;
                 await this.checkAll();
 
-}
+            }
 
-}
+        }
 
-}
+    }
 
     private async checkService(service: ManagedService): Promise<void> {
 
@@ -470,13 +470,13 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         if (this.locks.get(service.name)) {
 
             return;
 
-}
+        }
 
         this.locks.set(service.name, true);
 
@@ -493,13 +493,13 @@ export class Roller implements RollerPort {
             this.recordEvent('failure', service.name, runtime.lastError);
             await this.state.save();
 
-} finally {
+        } finally {
 
             this.locks.delete(service.name);
 
-}
+        }
 
-}
+    }
 
     private async runCheck(service: ManagedService): Promise<void> {
 
@@ -509,13 +509,13 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         if (runtime.state !== 'idle' && runtime.state !== 'stable' && runtime.state !== 'failed') {
 
             return;
 
-}
+        }
 
         runtime.state = 'checking';
 
@@ -535,7 +535,7 @@ export class Roller implements RollerPort {
 
             runtime.currentDigest = current;
 
-}
+        }
 
         await this.state.save();
 
@@ -545,9 +545,9 @@ export class Roller implements RollerPort {
 
             await this.deployService(service, desired.digest);
 
-}
+        }
 
-}
+    }
 
     private async evaluateDesiredDigest(
         service: ManagedService,
@@ -559,7 +559,7 @@ export class Roller implements RollerPort {
 
             return 'failed';
 
-}
+        }
 
         if (runtime.currentDigest === desiredDigest) {
 
@@ -568,11 +568,11 @@ export class Roller implements RollerPort {
 
             return 'stable';
 
-}
+        }
 
         return 'deploy';
 
-}
+    }
 
     private async isRejectedDigest(runtime: ServiceRuntime, digest: string): Promise<boolean> {
 
@@ -580,7 +580,7 @@ export class Roller implements RollerPort {
 
             return false;
 
-}
+        }
 
         runtime.state = 'failed';
         runtime.lastError = `Refusing to deploy rejected digest ${digest}`;
@@ -589,13 +589,13 @@ export class Roller implements RollerPort {
 
         return true;
 
-}
+    }
 
     private syncRejectedDigests(runtime: ServiceRuntime): void {
 
         runtime.rejectedDigests = this.state.getRejectedDigests(runtime.name);
 
-}
+    }
 
     private async deployService(service: ManagedService, desiredDigest: string): Promise<void> {
 
@@ -605,17 +605,17 @@ export class Roller implements RollerPort {
 
             await deployManagedService(this.deployment, service, desiredDigest, runtime);
 
-} catch (err) {
+        } catch (err) {
 
             await handleDeployFailure(this.deployment, service, desiredDigest, runtime, err);
 
-} finally {
+        } finally {
 
             await this.state.save();
 
-}
+        }
 
-}
+    }
 
     private async waitForServiceUnlock(serviceName: string, timeoutMs = 300_000): Promise<void> {
 
@@ -627,19 +627,19 @@ export class Roller implements RollerPort {
 
                 throw new Error(`Timed out waiting for ${serviceName} to finish`);
 
-}
+            }
 
             await sleep(100);
 
-}
+        }
 
-}
+    }
 
     private findService(name: string): ManagedService | undefined {
 
         return this.managedServices.find((service) => service.name === name);
 
-}
+    }
 
     private async ensureManagedService(serviceName: string): Promise<ManagedService> {
 
@@ -649,7 +649,7 @@ export class Roller implements RollerPort {
 
             return existing;
 
-}
+        }
 
         const discovered = await discoverManagedServices(this.docker, this.config.compose.project);
         const match = discovered.find((service) => service.name === serviceName);
@@ -658,13 +658,13 @@ export class Roller implements RollerPort {
 
             throw new Error(`Unknown service: ${serviceName}`);
 
-}
+        }
 
         this.registerManagedService(match, false);
 
         return match;
 
-}
+    }
 
     private registerManagedService(service: ManagedService, defaultPollEnabled: boolean): void {
 
@@ -672,7 +672,7 @@ export class Roller implements RollerPort {
 
             return;
 
-}
+        }
 
         this.managedServices.push(service);
 
@@ -684,7 +684,7 @@ export class Roller implements RollerPort {
         this.syncRejectedDigests(runtime);
         this.runtimes.set(service.name, runtime);
 
-}
+    }
 
     private getRuntime(name: string): ServiceRuntime {
 
@@ -694,17 +694,17 @@ export class Roller implements RollerPort {
 
             throw new Error(`Unknown service: ${name}`);
 
-}
+        }
 
         return runtime;
 
-}
+    }
 
     private recordEvent(type: DeploymentEvent['type'], service: string, message: string): void {
 
         this.state.appendEvent({at: new Date(), type, service, message});
 
-}
+    }
 
 }
 
