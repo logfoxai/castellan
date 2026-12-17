@@ -1,6 +1,7 @@
 {
   "name": "castellan",
   "version": "0.0.0",
+  "private": true,
   "description": "Beta. Lightweight deployment control and monitoring for docker-compose. One sidecar — polls registries, rolling restarts with health verification, automatic rollback, and a built-in dashboard.",
   "keywords": [
     "docker",
