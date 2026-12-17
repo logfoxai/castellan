@@ -2,8 +2,7 @@
 **/node_modules
 dist
 ui/dist
-docs-site
-.astro
+site
 coverage
 *.log
 .env

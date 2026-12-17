@@ -20,7 +20,7 @@ Castellan is a single-container sidecar for docker-compose. Label the services i
 
 Day-to-day ops happen in the built-in dashboard. CI uses the [Castellan CLI](https://github.com/logfoxai/castellan-cli): `castellan watch` blocks the job until the rollout settles, and fails it on rollback. [Watchtower is archived](https://github.com/containrrr/watchtower); Castellan is a compose-native replacement with a safety net.
 
-<img src="assets/screenshot.png" alt="Castellan dashboard" width="100%" />
+<img src="site/assets/screenshot.png" alt="Castellan dashboard" width="100%" />
 
 ## Quick start
 
@@ -39,7 +39,7 @@ services:
       ai.logfox.castellan.autoupdate: "true"
 ```
 
-[Getting started](src/content/docs/getting-started.md) has the full compose file, including healthchecks and private registry credentials.
+[Getting started](site/src/content/docs/getting-started.md) has the full compose file, including healthchecks and private registry credentials.
 
 ## Contents
 
@@ -47,27 +47,27 @@ Same guides as [castellan.logfox.ai](https://castellan.logfox.ai). Links are rep
 
 ### Introduction
 
-- [Getting started](src/content/docs/getting-started.md)
-- [Label discovery](src/content/docs/label-discovery.md): opt-in labels and rolling replicas
-- [Tags and versions](src/content/docs/tags-and-versions.md): tags, digests, and CI
-- [Operating modes](src/content/docs/operating-modes.md): full, API-only, and headless
+- [Getting started](site/src/content/docs/getting-started.md)
+- [Label discovery](site/src/content/docs/label-discovery.md): opt-in labels and rolling replicas
+- [Tags and versions](site/src/content/docs/tags-and-versions.md): tags, digests, and CI
+- [Operating modes](site/src/content/docs/operating-modes.md): full, API-only, and headless
 
 ### Setup
 
-- [Configuration](src/content/docs/configuration.md): `CASTELLAN_*` environment variables and labels
-- [Supported registries](src/content/docs/registries.md)
-- [Migrating from Watchtower](src/content/docs/watchtower.md)
+- [Configuration](site/src/content/docs/configuration.md): `CASTELLAN_*` environment variables and labels
+- [Supported registries](site/src/content/docs/registries.md)
+- [Migrating from Watchtower](site/src/content/docs/watchtower.md)
 
 ### Operations
 
-- [Dashboard](src/content/docs/dashboard.md)
-- [Castellan CLI](src/content/docs/cli.md)
-- [API](src/content/docs/api.md)
-- [Security](src/content/docs/security.md)
+- [Dashboard](site/src/content/docs/dashboard.md)
+- [Castellan CLI](site/src/content/docs/cli.md)
+- [API](site/src/content/docs/api.md)
+- [Security](site/src/content/docs/security.md)
 
 ### Project
 
-- [Comparisons](src/content/docs/comparisons.md)
+- [Comparisons](site/src/content/docs/comparisons.md)
 - [Roadmap](docs/roadmap.md)
 
 ## Releases
