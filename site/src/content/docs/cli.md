@@ -3,7 +3,7 @@
 For automation, prefer the official **[Castellan CLI](https://github.com/logfoxai/castellan-cli)** over raw HTTP. Day-to-day ops stay in the [dashboard](./dashboard.md); use the CLI when a script or CI job needs a hard gate.
 
 ```bash
-npm install -g castellan-cli
+npm install -g castellan
 
 export CASTELLAN_URL=http://castellan.example:8443
 export CASTELLAN_AUTH_TOKEN=…
@@ -19,7 +19,7 @@ castellan check                      # kick a registry check; do not wait
 
 ```yaml
 - run: |
-    npm install -g castellan-cli
+    npm install -g castellan
     castellan watch api-service
   env:
     CASTELLAN_URL: http://castellan.internal:8443
