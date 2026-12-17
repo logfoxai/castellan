@@ -1,6 +1,7 @@
 import {ThemeToggle} from './ThemeToggle.js';
 
 export function Header(): JSX.Element {
+
     return (
         <header className="header">
             <div className="container header-content">
@@ -12,4 +13,5 @@ export function Header(): JSX.Element {
             </div>
         </header>
     );
+
 }

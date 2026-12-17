@@ -14,6 +14,7 @@ const LINKS = [
 ];
 
 export function Footer(): JSX.Element {
+
     return (
         <footer className="footer">
             <div className="container footer-content">
@@ -34,4 +35,5 @@ export function Footer(): JSX.Element {
             </div>
         </footer>
     );
+
 }
