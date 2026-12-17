@@ -6,7 +6,7 @@ import {parseImageRef} from './image-ref.js';
 import type {ManagedService} from './types.js';
 
 /** Native Castellan opt-in label (reverse-DNS for logfox.ai). */
-export const CASTELLAN_AUTUPDATE_LABEL = 'ai.logfox.castellan.autoupdate';
+export const CASTELLAN_AUTOUPDATE_LABEL = 'ai.logfox.castellan.autoupdate';
 
 /** Optional logical service name when multiple replicas share one image. */
 export const CASTELLAN_GROUP_LABEL = 'ai.logfox.castellan.group';
@@ -19,7 +19,7 @@ function hasDiscoveryLabel(labels: Record<string, string> | undefined): boolean 
 
     }
 
-    const castellan = labels[CASTELLAN_AUTUPDATE_LABEL];
+    const castellan = labels[CASTELLAN_AUTOUPDATE_LABEL];
 
     return castellan !== undefined && castellan !== 'false';
 

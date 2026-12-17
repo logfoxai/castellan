@@ -1,7 +1,7 @@
 import {test} from 'kizu';
 import type {DockerClient} from './docker.js';
 import {
-    CASTELLAN_AUTUPDATE_LABEL,
+    CASTELLAN_AUTOUPDATE_LABEL,
     CASTELLAN_GROUP_LABEL,
     discoverManagedServices,
 } from './label-discovery.js';
@@ -27,7 +27,7 @@ function labeledRunningContainer(
         Labels: {
             'com.docker.compose.service': composeService,
             'com.docker.compose.project': 'logfox',
-            [CASTELLAN_AUTUPDATE_LABEL]: 'true',
+            [CASTELLAN_AUTOUPDATE_LABEL]: 'true',
             ...extraLabels,
         },
         State: 'running',
@@ -67,7 +67,7 @@ test('discoverManagedServices ignores labeled containers from other compose proj
                 Labels: {
                     'com.docker.compose.service': 'worker',
                     'com.docker.compose.project': 'other',
-                    [CASTELLAN_AUTUPDATE_LABEL]: 'true',
+                    [CASTELLAN_AUTOUPDATE_LABEL]: 'true',
                 },
             },
         ],
