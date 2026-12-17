@@ -1,0 +1,10 @@
+.git
+**/node_modules
+dist
+ui/dist
+docs-site
+.astro
+coverage
+*.log
+.env
+.env.local
