@@ -68,12 +68,6 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Make GHCR package public
-        run: |
-          gh api --method PATCH \
-            "/orgs/${{ github.repository_owner }}/packages/container/castellan" \
-            -f visibility=public
-
       - name: Configure AWS credentials
         if: github.event.workflow_run.head_branch == 'main'
         uses: aws-actions/configure-aws-credentials@v4
