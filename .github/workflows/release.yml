@@ -21,12 +21,12 @@ jobs:
       && github.event.workflow_run.conclusion == 'success'
       && github.event.workflow_run.head_repository.full_name == github.repository
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     concurrency:
       group: deploy-${{ github.event.workflow_run.head_branch }}
       cancel-in-progress: true
     env:
-      # prod CloudFront (main only) — stack: infra/prod/us-east-2/static/castellan
+      # prod CloudFront (main only) — stack: infra/prod/us-east-2/static/oss-docs
       PROD_ACCOUNT: ${{ secrets.AWS_ACCOUNT_PROD }}
       PROD_AWS_REGION: us-east-2
       PROD_DEPLOY_ROLE: gh-deploy-castellan
