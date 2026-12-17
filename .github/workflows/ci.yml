@@ -45,7 +45,7 @@ jobs:
         run: npm run build
 
       - name: Guide site
-        run: npm run astro:build && node scripts/assert-splash-page.mjs
+        run: npm run astro:build && node site/scripts/assert-splash-page.mjs
 
       - name: Test
         run: npm test
