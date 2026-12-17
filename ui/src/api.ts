@@ -11,7 +11,7 @@ export type ServiceStatus = {
     pollEnabled: boolean;
 };
 
-type DeploymentRecord = {
+export type DeploymentRecord = {
     digest: string;
     at: string;
     outcome: 'success' | 'failed';
@@ -25,7 +25,7 @@ type DeploymentEvent = {
     message: string;
 };
 
-type ContainerRow = {
+export type ContainerRow = {
     id: string;
     name: string;
     displayName: string;

@@ -9,7 +9,7 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 export function UsageRing({percent, tone = 'cpu'}: UsageRingProps): JSX.Element {
 
     const value = percent === null ? 0 : Math.min(Math.max(percent, 0), 100);
-    const offset = CIRCUMFERENCE - (value / 100) * CIRCUMFERENCE;
+    const offset = CIRCUMFERENCE - ((value / 100) * CIRCUMFERENCE);
 
     return (
         <span className={`usage-ring usage-ring-${tone}`} aria-hidden="true">

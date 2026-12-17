@@ -38,7 +38,8 @@ export function createRouter(roller: RollerPort, docker: DockerClient, authToken
 
     });
 
-    router.use((err: Error, _req: Request, res: Response, __next: NextFunction) => {
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars -- Express detects error handlers by arity
+    router.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 
         console.error(err);
         res.status(500).json({error: err.message});

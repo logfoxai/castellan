@@ -1,7 +1,6 @@
-import {useState} from 'react';
+import {useState, type ReactNode} from 'react';
 import {usePolling} from '../hooks/usePolling.js';
-import {rpc} from '../api.js';
-import type {ContainerStat} from '../api.js';
+import {rpc, type ContainerRow, type ContainerStat} from '../api.js';
 import {parseUsagePercent} from '../parseUsagePercent.js';
 import {UsageRing} from './UsageRing.js';
 
@@ -22,57 +21,85 @@ export function DockerPanel(): JSX.Element {
             {containers.length === 0 ? (
                 <p className="empty">No containers found.</p>
             ) : (
-                <div className="docker-table">
-                    <div className="docker-head">
-                        <span>Name</span>
-                        <span className="num">CPU</span>
-                        <span className="num">Memory</span>
-                        <span className="num">Disk</span>
-                    </div>
-                    {containers.map((container) => {
-
-                        const stat = statsByName.get(container.name);
-                        const cpuPercent = parseUsagePercent(stat?.cpu);
-                        const memPercent = parseUsagePercent(stat?.memPerc);
-
-                        return (
-                            <div key={container.id} className="docker-row">
-                                <button
-                                    className="docker-name"
-                                    title={container.name}
-                                    onClick={() => setSelected(container.id)}
-                                >
-                                    <span className="docker-name-main">{container.displayName}</span>
-                                    <span className={`docker-state state state-${container.state}`}>
-                                        {container.state}
-                                    </span>
-                                    <span className="docker-image">{container.image}</span>
-                                </button>
-                                <span className="num docker-metric">
-                                    <i className="mlabel">CPU</i>
-                                    <UsageRing percent={cpuPercent} tone="cpu" />
-                                    <span className="docker-metric-value">{stat?.cpu ?? '—'}</span>
-                                </span>
-                                <span className="num docker-metric">
-                                    <i className="mlabel">Mem</i>
-                                    <UsageRing percent={memPercent} tone="memory" />
-                                    <span className="docker-metric-value">
-                                        {stat ? stat.mem : '—'}
-                                        {stat && stat.memPerc !== '—' ? <em>{stat.memPerc}</em> : null}
-                                    </span>
-                                </span>
-                                <span className="num">
-                                    <i className="mlabel">Disk</i>
-                                    {container.disk}
-                                </span>
-                            </div>
-                        );
-
-                    })}
-                </div>
+                <ContainerTable containers={containers} statsByName={statsByName} onSelect={setSelected} />
             )}
             {selected && <LogViewer containerId={selected} />}
         </section>
+    );
+
+}
+
+function ContainerTable({containers, statsByName, onSelect}: {
+    containers: ContainerRow[];
+    statsByName: Map<string, ContainerStat>;
+    onSelect: (containerId: string) => void;
+}): JSX.Element {
+
+    return (
+        <div className="docker-table">
+            <div className="docker-head">
+                <span>Name</span>
+                <span className="num">CPU</span>
+                <span className="num">Memory</span>
+                <span className="num">Disk</span>
+            </div>
+            {containers.map((container) => (
+                <ContainerListItem
+                    key={container.id}
+                    container={container}
+                    stat={statsByName.get(container.name)}
+                    onSelect={onSelect}
+                />
+            ))}
+        </div>
+    );
+
+}
+
+function ContainerListItem({container, stat, onSelect}: {
+    container: ContainerRow;
+    stat: ContainerStat | undefined;
+    onSelect: (containerId: string) => void;
+}): JSX.Element {
+
+    return (
+        <div className="docker-row">
+            <button className="docker-name" title={container.name} onClick={() => onSelect(container.id)}>
+                <span className="docker-name-main">{container.displayName}</span>
+                <span className={`docker-state state state-${container.state}`}>
+                    {container.state}
+                </span>
+                <span className="docker-image">{container.image}</span>
+            </button>
+            <UsageMetric label="CPU" percent={parseUsagePercent(stat?.cpu)} tone="cpu">
+                {stat?.cpu ?? '—'}
+            </UsageMetric>
+            <UsageMetric label="Mem" percent={parseUsagePercent(stat?.memPerc)} tone="memory">
+                {stat ? stat.mem : '—'}
+                {stat && stat.memPerc !== '—' ? <em>{stat.memPerc}</em> : null}
+            </UsageMetric>
+            <span className="num">
+                <i className="mlabel">Disk</i>
+                {container.disk}
+            </span>
+        </div>
+    );
+
+}
+
+function UsageMetric({label, percent, tone, children}: {
+    label: string;
+    percent: number | null;
+    tone: 'cpu' | 'memory';
+    children: ReactNode;
+}): JSX.Element {
+
+    return (
+        <span className="num docker-metric">
+            <i className="mlabel">{label}</i>
+            <UsageRing percent={percent} tone={tone} />
+            <span className="docker-metric-value">{children}</span>
+        </span>
     );
 
 }

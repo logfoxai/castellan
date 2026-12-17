@@ -230,7 +230,7 @@ async function attemptRollback(
                 runtime.state = 'failed';
                 runtime.lastError = `Rollback failed after ${maxAttempts} attempts: ${message}`;
                 ctx.recordEvent('failure', service.name, runtime.lastError);
-                throw new Error(runtime.lastError);
+                throw new Error(runtime.lastError, {cause: err});
 
             }
 

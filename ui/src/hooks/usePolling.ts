@@ -7,6 +7,12 @@ type PollingResult<T> = {
     refresh: () => void;
 };
 
+type PollHandlers<T> = {
+    setData: (data: T) => void;
+    setError: (error: Error | null) => void;
+    setLoading: (loading: boolean) => void;
+};
+
 export function usePolling<T>(fn: () => Promise<T>, intervalMs: number): PollingResult<T> {
 
     const [data, setData] = useState<T | null>(null);
@@ -18,71 +24,63 @@ export function usePolling<T>(fn: () => Promise<T>, intervalMs: number): Polling
 
     fnRef.current = fn;
 
-    usePoller(() => fnRef.current(), intervalMs, tick, setData, setError, setLoading);
+    useEffect(
+        () => startPolling(() => fnRef.current(), intervalMs, {setData, setError, setLoading}),
+        [intervalMs, tick],
+    );
 
     return {data, error, loading, refresh};
 
 }
 
-function usePoller<T>(
-    fn: () => Promise<T>,
-    intervalMs: number,
-    tick: number,
-    setData: (data: T) => void,
-    setError: (error: Error | null) => void,
-    setLoading: (loading: boolean) => void,
-): void {
+function startPolling<T>(fn: () => Promise<T>, intervalMs: number, handlers: PollHandlers<T>): () => void {
 
-    useEffect((): (() => void) => {
+    let cancelled = false;
 
-        let cancelled = false;
+    const load = async (): Promise<void> => {
 
-        const load = async (): Promise<void> => {
+        handlers.setLoading(true);
 
-            setLoading(true);
+        try {
 
-            try {
+            const result = await fn();
 
-                const result = await fn();
+            if (!cancelled) {
 
-                if (!cancelled) {
-
-                    setData(result);
-                    setError(null);
-
-                }
-
-            } catch (err) {
-
-                if (!cancelled) {
-
-                    setError(err instanceof Error ? err : new Error(String(err)));
-
-                }
-
-            } finally {
-
-                if (!cancelled) {
-
-                    setLoading(false);
-
-                }
+                handlers.setData(result);
+                handlers.setError(null);
 
             }
 
-        };
+        } catch (err) {
 
-        load();
+            if (!cancelled) {
 
-        const id = setInterval(load, intervalMs);
+                handlers.setError(err instanceof Error ? err : new Error(String(err)));
 
-        return (): void => {
+            }
 
-            cancelled = true;
-            clearInterval(id);
+        } finally {
 
-        };
+            if (!cancelled) {
 
-    }, [intervalMs, tick, setData, setError, setLoading]);
+                handlers.setLoading(false);
+
+            }
+
+        }
+
+    };
+
+    load();
+
+    const id = setInterval(load, intervalMs);
+
+    return (): void => {
+
+        cancelled = true;
+        clearInterval(id);
+
+    };
 
 }
