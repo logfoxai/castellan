@@ -4,9 +4,8 @@ import {existsSync} from 'fs';
 import path from 'path';
 
 export const AUTH_TOKEN_FILENAME = 'auth-token';
-export const AUTH_TOKEN_ENV = 'CASTELLAN_AUTH_TOKEN';
 
-type AuthTokenSource = 'config' | 'env' | 'file' | 'generated';
+type AuthTokenSource = 'config' | 'file' | 'generated';
 
 export type ResolvedAuthToken = {
     token: string | undefined;
@@ -28,14 +27,6 @@ export async function resolveAuthToken(
     if (configToken) {
 
         return {token: configToken, source: 'config'};
-
-    }
-
-    const envToken = process.env[AUTH_TOKEN_ENV]?.trim();
-
-    if (envToken) {
-
-        return {token: envToken, source: 'env'};
 
     }
 

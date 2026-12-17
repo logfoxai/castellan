@@ -9,9 +9,8 @@ import {createRouter, SESSION_COOKIE} from './api.js';
 import {resolveAuthToken} from './auth-token.js';
 import {loadConfig} from './config.js';
 import {CachingRegistry} from './registry.js';
-import type {ApiConfig} from './types.js';
+import type {Config} from './types.js';
 
-const DEFAULT_STATE_PATH = '/app/state/state.json';
 const DEFAULT_SOCKET_PATH = '/var/run/docker.sock';
 const UI_DIR = path.join(__dirname, 'ui');
 const ASSETS_DIR = '/app/assets';
@@ -45,7 +44,7 @@ function mountDashboard(app: express.Express, authToken?: string): void {
 }
 
 async function startApiServer(
-    api: ApiConfig,
+    api: Config['api'],
     statePath: string,
     roller: Roller,
     docker: DockerClient,
@@ -79,11 +78,9 @@ async function startApiServer(
 
     }
 
-    const port = process.env.PORT ? Number(process.env.PORT) : api.port;
+    app.listen(api.port, () => {
 
-    app.listen(port, () => {
-
-        console.log(`Castellan listening on port ${port}`);
+        console.log(`Castellan listening on port ${api.port}`);
 
     });
 
@@ -94,8 +91,7 @@ async function main(): Promise<void> {
     const docker = new DockerClient(process.env.DOCKER_SOCKET ?? DEFAULT_SOCKET_PATH);
     const config = await loadConfig(docker);
     const registry = new CachingRegistry(new DockerRegistry(docker), config.poll.intervalMs);
-    const statePath = process.env.CASTELLAN_STATE ?? DEFAULT_STATE_PATH;
-    const state = new StateManager(statePath);
+    const state = new StateManager(config.statePath);
 
     await state.load();
     await state.save();
@@ -114,7 +110,7 @@ async function main(): Promise<void> {
 
     }
 
-    await startApiServer(config.api, statePath, roller, docker);
+    await startApiServer(config.api, config.statePath, roller, docker);
 
 }
 
