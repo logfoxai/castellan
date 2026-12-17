@@ -56,38 +56,34 @@ jobs:
           username: ${{ github.repository_owner }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          push: true
-          platforms: linux/amd64,linux/arm64
-          tags: |
-            ghcr.io/${{ github.repository_owner }}/castellan:latest
-            ghcr.io/${{ github.repository_owner }}/castellan:${{ github.event.workflow_run.head_sha }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
-
-      - run: npx autorel@^2
+      - name: Release
+        run: npx autorel@^2 --run ./scripts/release-image.sh
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Check for a new release tag
+        id: release
+        run: |
+          if git describe --exact-match --tags --match 'v[0-9]*' HEAD >/dev/null 2>&1; then
+            echo "released=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Configure AWS credentials
-        if: github.event.workflow_run.head_branch == 'main'
+        if: github.event.workflow_run.head_branch == 'main' && steps.release.outputs.released == 'true'
         uses: aws-actions/configure-aws-credentials@v4
         with:
           aws-region: ${{ env.PROD_AWS_REGION }}
           role-to-assume: arn:aws:iam::${{ env.PROD_ACCOUNT }}:role/${{ env.PROD_DEPLOY_ROLE }}
 
       - name: Load publish targets from SSM
-        if: github.event.workflow_run.head_branch == 'main'
+        if: github.event.workflow_run.head_branch == 'main' && steps.release.outputs.released == 'true'
         run: |
           set -eux
           echo "S3_BUCKET=$(aws ssm get-parameter --name "$PROD_SSM_BUCKET_PARAM" --query Parameter.Value --output text)" >> "$GITHUB_ENV"
           echo "DISTRIBUTION_ID=$(aws ssm get-parameter --name "$PROD_SSM_DISTRIBUTION_PARAM" --query Parameter.Value --output text)" >> "$GITHUB_ENV"
 
       - name: Deploy docs site
-        if: github.event.workflow_run.head_branch == 'main'
+        if: github.event.workflow_run.head_branch == 'main' && steps.release.outputs.released == 'true'
         run: npx oss-docs deploy
         env:
           S3_BUCKET: ${{ env.S3_BUCKET }}
