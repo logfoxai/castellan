@@ -15,7 +15,7 @@ const DEFAULT_SOCKET_PATH = '/var/run/docker.sock';
 const UI_DIR = path.join(__dirname, 'ui');
 const ASSETS_DIR = '/app/assets';
 
-function mountDashboard(app: express.Express, authToken?: string): void {
+function mountDashboard(app: express.Express, authToken: string): void {
 
     if (!existsSync(UI_DIR)) {
 
@@ -31,12 +31,7 @@ function mountDashboard(app: express.Express, authToken?: string): void {
         // session cookie so its API calls authenticate without a user-entered
         // token. The Bearer token stays required for external clients (CLI,
         // automation) that never receive this cookie.
-        if (authToken) {
-
-            res.cookie(SESSION_COOKIE, authToken, {httpOnly: true, sameSite: 'strict', path: '/'});
-
-        }
-
+        res.cookie(SESSION_COOKIE, authToken, {httpOnly: true, sameSite: 'strict', path: '/'});
         res.sendFile(path.join(UI_DIR, 'index.html'));
 
     });

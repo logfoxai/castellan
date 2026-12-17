@@ -59,9 +59,7 @@ test('resolveAuthToken generates and persists a token when unset', async (assert
         const resolved = await resolveAuthToken(undefined, statePath);
 
         assert.equal(resolved.source, 'generated');
-        const token = resolved.token ?? '';
-
-        assert.equal(token.length >= 32, true);
+        assert.equal(resolved.token.length >= 32, true);
         assert.equal(
             (await readFile(resolved.tokenFilePath ?? '', 'utf8')).trim(),
             resolved.token,

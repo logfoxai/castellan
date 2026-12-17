@@ -5,11 +5,9 @@ import path from 'path';
 
 export const AUTH_TOKEN_FILENAME = 'auth-token';
 
-type AuthTokenSource = 'config' | 'file' | 'generated';
-
 export type ResolvedAuthToken = {
-    token: string | undefined;
-    source: AuthTokenSource | 'none';
+    token: string;
+    source: 'config' | 'file' | 'generated';
     tokenFilePath?: string;
 };
 
